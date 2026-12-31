@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "benchmark": "vision",
+  "cpu_images_per_sec": 755.5337089141889,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 20.32999959998415,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.6185,
+  "final_test_loss": 1.0114401449203492,
+  "finite": true,
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.3229522705078125
+    },
+    {
+      "step": 20,
+      "train_loss": 2.2850801944732666
+    },
+    {
+      "step": 40,
+      "train_loss": 2.2815744876861572
+    },
+    {
+      "step": 60,
+      "train_loss": 2.2446253299713135
+    },
+    {
+      "step": 80,
+      "train_loss": 2.2036550045013428
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.3663,
+      "test_loss": 2.2059375171661375
+    },
+    {
+      "step": 100,
+      "train_loss": 2.150019407272339
+    },
+    {
+      "step": 120,
+      "train_loss": 2.0714240074157715
+    },
+    {
+      "step": 140,
+      "train_loss": 1.8366024494171143
+    },
+    {
+      "step": 160,
+      "train_loss": 1.6086337566375732
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.5058,
+      "test_loss": 1.6744100988388062
+    },
+    {
+      "step": 180,
+      "train_loss": 1.4083904027938843
+    },
+    {
+      "step": 200,
+      "train_loss": 1.1760642528533936
+    },
+    {
+      "step": 220,
+      "train_loss": 1.23017418384552
+    },
+    {
+      "step": 240,
+      "train_loss": 1.0925712585449219
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.6185,
+      "test_loss": 1.0114401449203492
+    }
+  ],
+  "lr": 0.001,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.013919254165739404,
+  "n_params": 105866,
+  "optimizer": "SGD+Momentum",
+  "optimizer_state_bytes": 423464,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 16384,
+  "seed": 1,
+  "steps": 240
+}

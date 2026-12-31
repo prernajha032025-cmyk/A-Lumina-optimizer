@@ -1,0 +1,54 @@
+{
+  "determinism": {
+    "checksum_a": "dd563c2933cd73695b494a8e990f01fb805b14a6638ebb896b5920f8d2fcd07e",
+    "checksum_b": "dd563c2933cd73695b494a8e990f01fb805b14a6638ebb896b5920f8d2fcd07e",
+    "final_loss_a": 1.403491735458374,
+    "final_loss_b": 1.403491735458374,
+    "passed": true,
+    "seed": 123,
+    "steps": 25
+  },
+  "device": "cpu",
+  "fp16_writeback": {
+    "momentum_dtype": "torch.float32",
+    "param_dtype": "torch.float16",
+    "passed": true
+  },
+  "memory": {
+    "adamw_state_bytes": 25760,
+    "alumina_state_bytes": 12880,
+    "expected_adamw_bytes": 25760,
+    "expected_alumina_bytes": 12880,
+    "expected_ratio": 0.5,
+    "note": "Bytes count parameter-shaped state tensors and exclude the scalar step counter.",
+    "param_bytes": 12880,
+    "passed": true,
+    "ratio": 0.5
+  },
+  "nan_inf": {
+    "modes": {
+      "ill": {
+        "passed": true,
+        "steps": 12
+      },
+      "normal": {
+        "passed": true,
+        "steps": 12
+      },
+      "spiked": {
+        "passed": true,
+        "steps": 12
+      },
+      "zero": {
+        "passed": true,
+        "steps": 12
+      }
+    },
+    "passed": true
+  },
+  "passed": true,
+  "sparse_guard": {
+    "passed": true,
+    "raised_runtime_error": true
+  }
+}

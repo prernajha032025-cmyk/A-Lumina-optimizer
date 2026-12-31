@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+
+Adaptive first-order methods remain the default for training neural networks because they absorb coordinate-wise scale differences that defeat plain stochastic gradient descent \cite{kingma2015adam,loshchilov2019adamw}. The practical cost of that convenience is optimizer state. AdamW stores two parameter-shaped buffers, so a model with \(d\) trainable scalars carries \(2d\) extra floating-point values in addition to the weights and gradients. Single-state methods such as Lion reduce that footprint to one momentum buffer \cite{chen2023lion}, and factored methods such as Adafactor reduce second-moment storage for large matrices \cite{shazeer2018adafactor}. Independently, cautious updates mask coordinates whose proposed step disagrees with the current gradient \cite{liang2026cautious}, and cautious weight decay applies decay only when the update and the parameter share a sign \cite{chen2025cwd}. Those mechanisms are prior art. They are not claimed here as inventions.
+
+The open engineering question is whether a drop-in optimizer can keep \(O(d)\) state, apply on-the-fly root-mean-square (RMS) scaling without a second-moment buffer, and compose the published agreement mask and cautious decay behind explicit ablation flags. A second question is whether such a composition remains competitive when the comparison includes the cautious counterparts C-AdamW and C-Lion, rather than only AdamW and Lion, under the same learning-rate search budget.
+
+This paper studies A-Lumina, an Agreement-Gated, RMS-Scaled Single-State Optimizer. The method is a PyTorch optimizer with one momentum buffer, optional RMS scaling computed from the current gradient tensor, optional sign-agreement masking, and optional cautious weight decay. The contributions are:
+
+\begin{enumerate}
+  \item A controlled single-state composition: single-buffer momentum, on-the-fly RMS scaling, sign-agreement masking, and cautious weight decay in one optimizer with ablation toggles \texttt{use\_rms\_gate}, \texttt{use\_agreement\_mask}, and \texttt{use\_cautious\_wd}.
+  \item Fair baseline parity: A-Lumina is compared with AdamW, C-AdamW, Lion, C-Lion, Adafactor, and SGD with momentum under equal-cardinality learning-rate grids and multi-seed paired tests.
+  \item Memory, failure-case, and provenance accounting: exact optimizer-state bytes, process resident-set deltas, noisy and sparse synthetic regimes, and a two-stage CPU-to-GPU verification workflow. Local numbers in this manuscript are labeled \HonestyLabel{}.
+\end{enumerate}
+
+Section~\ref{sec:related} places the composition against AdamW, Lion, Adafactor, cautious optimizers, and cautious weight decay. Section~\ref{sec:methods} states the update, memory accounting, and ablation protocol. Section~\ref{sec:experiments} defines the CPU-laptop profile, datasets, search budgets, and statistical tests. Section~\ref{sec:results} reports the integrity gate, synthetic and neural benchmarks, the fine-tuning case study, ablations, sensitivity, and failure cases. Section~\ref{sec:discussion} interprets coverage of wins and losses and names limitations. Section~\ref{sec:repro} gives the GPU scaling protocol and the reproducibility checklist. Section~\ref{sec:conclusion} closes the paper.

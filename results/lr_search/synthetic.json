@@ -1,0 +1,195 @@
+{
+  "profile": "cpu-laptop",
+  "results": [
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "A-Lumina",
+      "problem": "rosenbrock",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_loss": 4118.30029296875,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3515.80615234375,
+          "finite": true,
+          "lr": 0.001
+        },
+        {
+          "final_loss": 2103.6708984375,
+          "finite": true,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "AdamW",
+      "problem": "rosenbrock",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_loss": 4100.533203125,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3492.1455078125,
+          "finite": true,
+          "lr": 0.001
+        },
+        {
+          "final_loss": 2231.93408203125,
+          "finite": true,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "C-AdamW",
+      "problem": "rosenbrock",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_loss": 4113.93701171875,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3529.8447265625,
+          "finite": true,
+          "lr": 0.001
+        },
+        {
+          "final_loss": 2293.448974609375,
+          "finite": true,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "Lion",
+      "problem": "rosenbrock",
+      "selected_lr": 0.001,
+      "trials": [
+        {
+          "final_loss": 4294.60888671875,
+          "finite": true,
+          "lr": 0.0001
+        },
+        {
+          "final_loss": 4097.96875,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3468.064208984375,
+          "finite": true,
+          "lr": 0.001
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "C-Lion",
+      "problem": "rosenbrock",
+      "selected_lr": 0.001,
+      "trials": [
+        {
+          "final_loss": 4299.34130859375,
+          "finite": true,
+          "lr": 0.0001
+        },
+        {
+          "final_loss": 4111.6357421875,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3503.1748046875,
+          "finite": true,
+          "lr": 0.001
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "Adafactor",
+      "problem": "rosenbrock",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_loss": 4100.59375,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 3492.73583984375,
+          "finite": true,
+          "lr": 0.001
+        },
+        {
+          "final_loss": 2231.462890625,
+          "finite": true,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "SGD+Momentum",
+      "problem": "rosenbrock",
+      "selected_lr": 0.0003,
+      "trials": [
+        {
+          "final_loss": 18.75370216369629,
+          "finite": true,
+          "lr": 0.0001
+        },
+        {
+          "final_loss": 18.291156768798828,
+          "finite": true,
+          "lr": 0.0003
+        },
+        {
+          "final_loss": 20.227115631103516,
+          "finite": true,
+          "lr": 0.001
+        }
+      ]
+    }
+  ],
+  "task": "synthetic"
+}

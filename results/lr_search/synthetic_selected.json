@@ -1,0 +1,9 @@
+{
+  "A-Lumina": 0.003,
+  "Adafactor": 0.003,
+  "AdamW": 0.003,
+  "C-AdamW": 0.003,
+  "C-Lion": 0.001,
+  "Lion": 0.001,
+  "SGD+Momentum": 0.0003
+}

@@ -1,0 +1,67 @@
+{
+  "benchmark": "ablation-synthetic",
+  "device": "cpu",
+  "elapsed_sec": 0.46973320000688545,
+  "final_loss": 12.095263481140137,
+  "finite": true,
+  "flags": {
+    "use_agreement_mask": false,
+    "use_cautious_wd": false,
+    "use_rms_gate": false
+  },
+  "history": [
+    {
+      "loss": 4707.03466796875,
+      "step": 1
+    },
+    {
+      "loss": 78.38263702392578,
+      "step": 40
+    },
+    {
+      "loss": 20.809371948242188,
+      "step": 80
+    },
+    {
+      "loss": 16.975255966186523,
+      "step": 120
+    },
+    {
+      "loss": 16.250913619995117,
+      "step": 160
+    },
+    {
+      "loss": 15.558356285095215,
+      "step": 200
+    },
+    {
+      "loss": 14.865771293640137,
+      "step": 240
+    },
+    {
+      "loss": 14.173077583312988,
+      "step": 280
+    },
+    {
+      "loss": 13.4804105758667,
+      "step": 320
+    },
+    {
+      "loss": 12.787816047668457,
+      "step": 360
+    },
+    {
+      "loss": 12.095263481140137,
+      "step": 400
+    }
+  ],
+  "lr": 0.003,
+  "optimizer": "A-Lumina",
+  "optimizer_state_bytes": 80,
+  "problem": "rosenbrock",
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 2,
+  "steps": 400,
+  "variant": "Lumina-1"
+}

@@ -1,0 +1,84 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{kingma2015adam}
+D.~P. Kingma, J.~Ba, Adam: A method for stochastic optimization, in:
+  International Conference on Learning Representations, 2015.
+
+\bibitem{loshchilov2019adamw}
+I.~Loshchilov, F.~Hutter, Decoupled weight decay regularization, in:
+  International Conference on Learning Representations, 2019.
+
+\bibitem{chen2023lion}
+X.~Chen, C.~Liang, D.~Huang, E.~Real, K.~Wang, H.~Pham, X.~Dong, T.~Luong,
+  C.-J. Hsieh, Y.~Lu, Q.~V. Le, Symbolic discovery of optimization algorithms,
+  in: Advances in Neural Information Processing Systems, 2023.
+
+\bibitem{shazeer2018adafactor}
+N.~Shazeer, M.~Stern, Adafactor: Adaptive learning rates with sublinear memory
+  cost, in: International Conference on Machine Learning, 2018.
+
+\bibitem{liang2026cautious}
+K.~Liang, L.~Chen, B.~Liu, Q.~Liu, Cautious optimizers: Improving training with
+  one line of code, in: International Conference on Learning Representations,
+  2026, arXiv:2411.16085.
+
+\bibitem{chen2025cwd}
+L.~Chen, J.~Li, K.~Liang, B.~Su, C.~Xie, N.~W. Pierse, C.~Liang, N.~Lao,
+  Q.~Liu, Cautious weight decay, arXiv preprint arXiv:2510.12402 (2025).
+
+\bibitem{polyak1964momentum}
+B.~T. Polyak, Some methods of speeding up the convergence of iteration methods,
+  USSR Computational Mathematics and Mathematical Physics 4~(5) (1964) 1--17.
+
+\bibitem{sutskever2013momentum}
+I.~Sutskever, J.~Martens, G.~Dahl, G.~Hinton, On the importance of
+  initialization and momentum in deep learning, in: International Conference on
+  Machine Learning, 2013.
+
+\bibitem{rosenbrock1960}
+H.~H. Rosenbrock, An automatic method for finding the greatest or least value
+  of a function, The Computer Journal 3~(3) (1960) 175--184.
+
+\bibitem{xiao2017fashion}
+H.~Xiao, K.~Rasul, R.~Vollgraf, Fashion-mnist: a novel image dataset for
+  benchmarking machine learning algorithms, arXiv preprint arXiv:1708.07747
+  (2017).
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez,
+  L.~Kaiser, I.~Polosukhin, Attention is all you need, in: Advances in Neural
+  Information Processing Systems, 2017.
+
+\bibitem{he2016resnet}
+K.~He, X.~Zhang, S.~Ren, J.~Sun, Deep residual learning for image recognition,
+  in: IEEE Conference on Computer Vision and Pattern Recognition, 2016.
+
+\bibitem{paszke2019pytorch}
+A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen,
+  Z.~Lin, N.~Gimelshein, L.~Antiga, A.~Desmaison, A.~Kopf, E.~Yang, Z.~DeVito,
+  M.~Raison, A.~Tejani, S.~Chilamkurthy, B.~Steiner, L.~Fang, J.~Bai,
+  S.~Chintala, Pytorch: An imperative style, high-performance deep learning
+  library, in: Advances in Neural Information Processing Systems, 2019.
+
+\bibitem{carroll1865alice}
+L.~Carroll, Alice's Adventures in Wonderland, Macmillan, London, 1865,
+  public-domain source of the offline character-level corpus excerpt.
+
+\bibitem{wilcoxon1945}
+F.~Wilcoxon, Individual comparisons by ranking methods, Biometrics Bulletin
+  1~(6) (1945) 80--83.
+
+\bibitem{holm1979}
+S.~Holm, A simple sequentially rejective multiple test procedure, Scandinavian
+  Journal of Statistics 6~(2) (1979) 65--70.
+
+\bibitem{cohen1988}
+J.~Cohen, Statistical Power Analysis for the Behavioral Sciences, 2nd Edition,
+  Lawrence Erlbaum Associates, 1988.
+
+\end{thebibliography}

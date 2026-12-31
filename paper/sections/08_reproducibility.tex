@@ -1,0 +1,28 @@
+\section{GPU scaling protocol and reproducibility}
+\label{sec:repro}
+
+\subsection{GPU Scaling Protocol (Pending Cluster Execution)}
+The local runs in this manuscript are \HonestyLabel{}. They do not include measured CUDA peak memory or GPU tokens per second. The pending GPU protocol uses the same optimizer implementations, the same three seeds, and the same equal-cardinality learning-rate grids. Upload or clone the full repository, change to the repository root that contains \path{requirements.txt} and \path{scripts/}, then run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+bash scripts/run_all.sh --gpu-full
+python scripts/merge_gpu_results.py
+\end{verbatim}
+A path-safe launcher is also available:
+\begin{verbatim}
+python scripts/run_pipeline.py --install --gpu-full
+\end{verbatim}
+These commands must be started from the repository root.
+They fail if the current directory is \path{paper/} or another subdirectory.
+The \texttt{gpu-full} vision profile switches to CIFAR-10 and a ResNet-8-style network \cite{he2016resnet}. The language profile increases width, depth, sequence length, and step count. The GPU pipeline writes \path{results/gpu_summary/stats_summary.json}. After those files are copied back from Colab or Kaggle, \path{scripts/merge_gpu_results.py} stores them beside the CPU provenance without overwriting \path{results/stats_summary.json}.
+
+\subsection{Reproducibility checklist}
+\begin{itemize}
+  \item Device, CPU model, RAM, operating system, PyTorch version, and thread count are written to \texttt{results/env\_manifest.json}.
+  \item The integrity gate writes \texttt{results/integrity\_report.json}, including the AdamW state-byte ratio, NaN/Inf stress tests, sparse-gradient rejection, float16 writeback, and a repeated-seed checksum.
+  \item Every benchmark writes one JSON file per optimizer and seed, plus CSV and JSON summaries.
+  \item Tables in \texttt{paper/tables/} and macros in \texttt{paper/generated/numbers.tex} are generated from \texttt{results/stats\_summary.json}.
+  \item SHA-256 checksums of source, results, and paper artifacts are written to \path{results/checksums.sha256}.
+  \item Thread counts are pinned through \path{OMP_NUM_THREADS}
+    and \path{MKL_NUM_THREADS}, and by calling \path{torch.set_num_threads}.
+\end{itemize}

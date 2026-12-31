@@ -1,0 +1,67 @@
+{
+  "benchmark": "ablation-synthetic",
+  "device": "cpu",
+  "elapsed_sec": 0.36206090002087876,
+  "final_loss": 19.474849700927734,
+  "finite": true,
+  "flags": {
+    "use_agreement_mask": false,
+    "use_cautious_wd": true,
+    "use_rms_gate": true
+  },
+  "history": [
+    {
+      "loss": 4707.03466796875,
+      "step": 1
+    },
+    {
+      "loss": 3513.303955078125,
+      "step": 40
+    },
+    {
+      "loss": 2294.49267578125,
+      "step": 80
+    },
+    {
+      "loss": 1438.728515625,
+      "step": 120
+    },
+    {
+      "loss": 862.7598876953125,
+      "step": 160
+    },
+    {
+      "loss": 489.16778564453125,
+      "step": 200
+    },
+    {
+      "loss": 255.8673095703125,
+      "step": 240
+    },
+    {
+      "loss": 117.01136016845703,
+      "step": 280
+    },
+    {
+      "loss": 42.56636047363281,
+      "step": 320
+    },
+    {
+      "loss": 20.901403427124023,
+      "step": 360
+    },
+    {
+      "loss": 19.474849700927734,
+      "step": 400
+    }
+  ],
+  "lr": 0.003,
+  "optimizer": "A-Lumina",
+  "optimizer_state_bytes": 80,
+  "problem": "rosenbrock",
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 2,
+  "steps": 400,
+  "variant": "w/o-agreement-mask"
+}

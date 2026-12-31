@@ -1,0 +1,2639 @@
+{
+  "cpu_provenance": {
+    "env_manifest": {
+      "cpu_logical_count": 16,
+      "cpu_model": "AMD Ryzen 7 7730U with Radeon Graphics",
+      "cpu_physical_count": 8,
+      "cuda_peak_vram_claimed": false,
+      "device": "cpu",
+      "git_hash": "uncommitted",
+      "gpu_tokens_per_sec_claimed": false,
+      "honesty_label": "CPU-Verified Local Benchmarks",
+      "mkl_num_threads": "4",
+      "omp_num_threads": "4",
+      "os": "Windows-11-10.0.26300-SP0",
+      "os_release": "11",
+      "os_system": "Windows",
+      "profile": "cpu-laptop",
+      "python_executable": "C:\\Users\\jhapr\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "ram_total_bytes": 14861852672,
+      "ram_total_gb": 13.841,
+      "thread_count": 4,
+      "timestamp_utc": "2026-12-31T06:29:54.599383+00:00",
+      "torch_cuda_available": false,
+      "torch_version": "2.16.0+cpu"
+    },
+    "honesty_label": "CPU-Verified Local Benchmarks",
+    "note": "CPU records are preserved unchanged. GPU metrics are stored alongside, not overwritten.",
+    "stats_summary_path": "C:\\Users\\jhapr\\A-Lumina-optimizer\\results\\stats_summary.json"
+  },
+  "cpu_stats": {
+    "ablations": {
+      "rosenbrock": {
+        "A-Lumina": {
+          "ci95_high": 20.32945270392232,
+          "ci95_low": 16.682975579769085,
+          "iqr": 0.7335672378540039,
+          "mean": 18.506214141845703,
+          "median": 18.533662796020508,
+          "n": 3,
+          "std": 0.7339522899444887
+        },
+        "Lumina-1": {
+          "ci95_high": 12.123204847600512,
+          "ci95_low": 12.042883892430414,
+          "iqr": 0.01527547836303711,
+          "mean": 12.083044370015463,
+          "median": 12.089157104492188,
+          "n": 3,
+          "std": 0.016166767806423895
+        },
+        "w/o-agreement-mask": {
+          "ci95_high": 20.09221318542651,
+          "ci95_low": 19.131235250038984,
+          "iqr": 0.1790781021118164,
+          "mean": 19.611724217732746,
+          "median": 19.52731704711914,
+          "n": 3,
+          "std": 0.1934228386055174
+        },
+        "w/o-cautious-wd": {
+          "ci95_high": 19.50046724731445,
+          "ci95_low": 16.845251136474612,
+          "iqr": 0.4833793640136719,
+          "mean": 18.17285919189453,
+          "median": 17.909637451171875,
+          "n": 3,
+          "std": 0.5344341616570378
+        },
+        "w/o-rms-gate": {
+          "ci95_high": 13.816362751516756,
+          "ci95_low": 6.04285902480974,
+          "iqr": 1.5530743598937988,
+          "mean": 9.929610888163248,
+          "median": 9.710456848144531,
+          "n": 3,
+          "std": 1.5646281786104734
+        }
+      },
+      "vision_accuracy": {
+        "A-Lumina": {
+          "ci95_high": 0.8635984373034368,
+          "ci95_low": 0.8240015626965632,
+          "iqr": 0.007000000000000117,
+          "mean": 0.8438,
+          "median": 0.8482,
+          "n": 3,
+          "std": 0.0079699435380685
+        },
+        "Lumina-1": {
+          "ci95_high": 0.561522338507655,
+          "ci95_low": 0.20267766149234512,
+          "iqr": 0.07194999999999996,
+          "mean": 0.38210000000000005,
+          "median": 0.3748,
+          "n": 3,
+          "std": 0.07222721093881444
+        },
+        "w/o-agreement-mask": {
+          "ci95_high": 0.8602513502454238,
+          "ci95_low": 0.7985486497545763,
+          "iqr": 0.012399999999999967,
+          "mean": 0.8294,
+          "median": 0.8286,
+          "n": 3,
+          "std": 0.012419339757007986
+        },
+        "w/o-cautious-wd": {
+          "ci95_high": 0.860909869238073,
+          "ci95_low": 0.8250234640952605,
+          "iqr": 0.007200000000000095,
+          "mean": 0.8429666666666668,
+          "median": 0.8423,
+          "n": 3,
+          "std": 0.007223111056417025
+        },
+        "w/o-rms-gate": {
+          "ci95_high": 0.6056144827814823,
+          "ci95_low": 0.3007188505518511,
+          "iqr": 0.054900000000000004,
+          "mean": 0.4531666666666667,
+          "median": 0.4215,
+          "n": 3,
+          "std": 0.0613685044084776
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          3.2961188480840065e-06,
+          5.5157098444169606e-08,
+          5.107135621074121e-07
+        ],
+        "cohens_d": 0.7441125814138368,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.3264143127069056,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.288840797559998,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          5.859492375748232e-06,
+          6.632800619854606e-08,
+          9.24886705888639e-07
+        ],
+        "cohens_d": 0.7435607880129428,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.3266873154710356,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.2878850633543684,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          1.3424097232928034e-05,
+          2.4979181034723297e-06,
+          1.198522932099877e-05
+        ],
+        "cohens_d": 0.7416896846419899,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.3276151078503828,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.2846442172496646,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          3.1149988899414893e-06,
+          1.2598952991993428e-09,
+          1.2954394151165616e-05
+        ],
+        "cohens_d": 0.7446807615210373,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.32613349033706746,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.2898249143735194,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          7.882170029915869e-05,
+          8.230101957451552e-05,
+          8.469791646348312e-05
+        ],
+        "cohens_d": 0.7088140630513585,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 2,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.34444450944438465,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.2277019703242826,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.5,
+        "wilcoxon_stat": 1.0,
+        "wins": 1
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          5.9304602473275736e-05,
+          4.4633443394559436e-06,
+          5.3680210839957e-05
+        ],
+        "cohens_d": 0.7326285789803226,
+        "filters": {
+          "problem": "beale"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.0007067061378620565,
+          6.78782380418852e-05,
+          0.0042156632989645
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=beale",
+        "t_pvalue": 0.3321532557520081,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 1.2689499218709068,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          536.815185546875,
+          488.4851989746094,
+          595.3916015625
+        ],
+        "cohens_d": -9.941856715404874,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.0033554715651001456,
+        "t_pvalue_holm": 0.10401961851810451,
+        "t_stat": -17.219800952651077,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          548.0470581054688,
+          503.1951904296875,
+          603.9952392578125
+        ],
+        "cohens_d": -10.76043551372742,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.0028664777492429937,
+        "t_pvalue_holm": 0.0917272879757758,
+        "t_stat": -18.637621021344405,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          1649.087158203125,
+          1463.151123046875,
+          1519.161376953125
+        ],
+        "cohens_d": -16.183159125122433,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.0012703516688838332,
+        "t_pvalue_holm": 0.04827336341758566,
+        "t_stat": -28.030053831683954,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          1189.8262939453125,
+          1006.5679931640625,
+          1247.3814697265625
+        ],
+        "cohens_d": -9.077568643830642,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.0040208157596252824,
+        "t_pvalue_holm": 0.1125828412695079,
+        "t_stat": -15.72281010030878,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          312.72662353515625,
+          259.6292419433594,
+          374.613037109375
+        ],
+        "cohens_d": -5.375652908514855,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.011339143603561452,
+        "t_pvalue_holm": 0.2834785900890363,
+        "t_stat": -9.310903961403136,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          0.030369088053703308,
+          0.14339300990104675,
+          0.057160940021276474
+        ],
+        "cohens_d": 8.29352191879441,
+        "filters": {
+          "problem": "noisy_quadratic"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          4.787795066833496,
+          4.478588581085205,
+          3.78902006149292
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=noisy_quadratic",
+        "t_pvalue": 0.0048112472702891255,
+        "t_pvalue_holm": 0.1299036762978064,
+        "t_stat": 14.364801337038044,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          287.7597961425781,
+          322.0436706542969,
+          337.31939697265625
+        ],
+        "cohens_d": -11.490933652160793,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.0025149384889851726,
+        "t_pvalue_holm": 0.08550790862549587,
+        "t_stat": -19.90288091194549,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          317.84869384765625,
+          354.9612121582031,
+          371.39251708984375
+        ],
+        "cohens_d": -11.806387366633068,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.0023828146553430424,
+        "t_pvalue_holm": 0.08339851293700648,
+        "t_stat": -20.449262772847796,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          1165.9700927734375,
+          1249.045654296875,
+          1285.2574462890625
+        ],
+        "cohens_d": -19.709270471220456,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.000856996570387886,
+        "t_pvalue_holm": 0.03342286624512755,
+        "t_stat": -34.13745783627081,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          1240.0587158203125,
+          1319.881591796875,
+          1356.2568359375
+        ],
+        "cohens_d": -21.478636646533246,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.0007217635371245066,
+        "t_pvalue_holm": 0.028870541484980264,
+        "t_stat": -37.20208994910639,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          152.94984436035156,
+          174.1461181640625,
+          184.1583251953125
+        ],
+        "cohens_d": -9.254703193037255,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.0038692559174454645,
+        "t_pvalue_holm": 0.11220842160591847,
+        "t_stat": -16.02961613931044,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          12.147724151611328,
+          12.260001182556152,
+          11.97410774230957
+        ],
+        "cohens_d": 7.923670939732294,
+        "filters": {
+          "problem": "rosenbrock"
+        },
+        "losses": 3,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          19.226057052612305,
+          17.758922576904297,
+          18.533662796020508
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=rosenbrock",
+        "t_pvalue": 0.0052672507372481,
+        "t_pvalue_holm": 0.13694851916845058,
+        "t_stat": 13.724200650073366,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          2255.1650390625,
+          2029.735595703125,
+          2225.538818359375
+        ],
+        "cohens_d": -24.35005813421134,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.0005617107024971604,
+        "t_pvalue_holm": 0.023030138802383575,
+        "t_stat": -42.17553785570986,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          1782.59716796875,
+          1562.152587890625,
+          1599.1513671875
+        ],
+        "cohens_d": -27.424417758028387,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.0004429098195278584,
+        "t_pvalue_holm": 0.01860221242017005,
+        "t_stat": -47.50048492489933,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          1781.2144775390625,
+          1462.501953125,
+          1690.0135498046875
+        ],
+        "cohens_d": -12.808317431077446,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.002025691934632939,
+        "t_pvalue_holm": 0.07495060158141874,
+        "t_stat": -22.184656550096218,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          2197.49951171875,
+          2034.52392578125,
+          2442.014404296875
+        ],
+        "cohens_d": -9.516409136157428,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.0036605202516614556,
+        "t_pvalue_holm": 0.10981560754984367,
+        "t_stat": -16.482904129437316,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          2106.3134765625,
+          1893.299560546875,
+          2248.890869140625
+        ],
+        "cohens_d": -10.990997759620756,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.002747966861408299,
+        "t_pvalue_holm": 0.09068290642647386,
+        "t_stat": -19.03696654553885,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          4.226417470472192e+16,
+          6.191804346987811e+21,
+          2.414667392475149e+20
+        ],
+        "cohens_d": -0.6114386510953655,
+        "filters": {
+          "problem": "sparse_quadratic"
+        },
+        "losses": 0,
+        "metric": "final_loss",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          358.7513122558594,
+          222.37918090820312,
+          263.6653747558594
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_loss / problem=sparse_quadratic",
+        "t_pvalue": 0.4005860300764693,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.0590428094085529,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          0.8366,
+          0.8509,
+          0.8441
+        ],
+        "cohens_d": -0.006215527790428397,
+        "filters": {},
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.9923877847732955,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -0.010765609928878307,
+        "ties": 0,
+        "wilcoxon_pvalue": 1.0,
+        "wilcoxon_stat": 3.0,
+        "wins": 1
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          0.853,
+          0.8631,
+          0.8647
+        ],
+        "cohens_d": -1.2900723012332205,
+        "filters": {},
+        "losses": 3,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.15501835942587439,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -2.2344707711732394,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          0.8573,
+          0.8541,
+          0.8491
+        ],
+        "cohens_d": -2.14132731058848,
+        "filters": {},
+        "losses": 3,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.06562159456314538,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -3.7088876975740686,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          0.8514,
+          0.8526,
+          0.8523
+        ],
+        "cohens_d": -1.0183474169894158,
+        "filters": {},
+        "losses": 3,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.2198113230561615,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.763829465982198,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          0.8236,
+          0.8285,
+          0.8299
+        ],
+        "cohens_d": 1.5779204610306656,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.1118583539792967,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 2.7330384088076194,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          0.657,
+          0.6185,
+          0.6904
+        ],
+        "cohens_d": 4.382334634757149,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.8482,
+          0.8486,
+          0.8346
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy",
+        "t_pvalue": 0.016917523914865364,
+        "t_pvalue_holm": 0.3891030500419034,
+        "t_stat": 7.5904262431681815,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          12.905092841827962,
+          12.235965056426087,
+          12.699626791841329
+        ],
+        "cohens_d": -1.5665692547664039,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.11321932563671179,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -2.7133775428307247,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          12.372279141647642,
+          12.37308165565265,
+          12.78206068403011
+        ],
+        "cohens_d": -2.080440625110534,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.06912378690924274,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -3.6034288648218,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          12.680869946505991,
+          12.232965729487148,
+          12.360716833181266
+        ],
+        "cohens_d": -1.0690730213569561,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.20527290256780695,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.8516887899914154,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          12.731274098759169,
+          12.14186557732252,
+          12.363729354009855
+        ],
+        "cohens_d": -0.8303026577024225,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.28699018730432385,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.4381263888000662,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          12.527631302360318,
+          12.483376581970129,
+          12.806659513177655
+        ],
+        "cohens_d": -4.742068729501032,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.014501581590958157,
+        "t_pvalue_holm": 0.34803795818299577,
+        "t_stat": -8.213503972479383,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          20.469741923645973,
+          19.190731365434605,
+          20.524652952195353
+        ],
+        "cohens_d": -12.103435649525695,
+        "filters": {},
+        "losses": 0,
+        "metric": "final_val_perplexity",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          12.197630163292061,
+          12.068625426640978,
+          12.300890281836312
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_val_perplexity",
+        "t_pvalue": 0.002267682215781646,
+        "t_pvalue_holm": 0.08163655976813926,
+        "t_stat": -20.96376549111892,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 3
+      },
+      {
+        "baseline": "AdamW",
+        "baseline_values": [
+          0.6874,
+          0.6959,
+          0.7349
+        ],
+        "cohens_d": -0.715584362247257,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.3408957584734565,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.2394284725140217,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.5,
+        "wilcoxon_stat": 1.0,
+        "wins": 1
+      },
+      {
+        "baseline": "C-AdamW",
+        "baseline_values": [
+          0.7652,
+          0.7403,
+          0.7621
+        ],
+        "cohens_d": -1.4550624307895637,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 3,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.12791886629277952,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -2.5202420583121974,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.25,
+        "wilcoxon_stat": 0.0,
+        "wins": 0
+      },
+      {
+        "baseline": "Lion",
+        "baseline_values": [
+          0.7214,
+          0.7099,
+          0.7588
+        ],
+        "cohens_d": -0.9678406160249042,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.2356622231493116,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.6763491205838952,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.5,
+        "wilcoxon_stat": 1.0,
+        "wins": 1
+      },
+      {
+        "baseline": "C-Lion",
+        "baseline_values": [
+          0.6495,
+          0.6731,
+          0.6785
+        ],
+        "cohens_d": -0.22704692974856544,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.7320906931109816,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -0.39325681802703694,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.75,
+        "wilcoxon_stat": 2.0,
+        "wins": 1
+      },
+      {
+        "baseline": "Adafactor",
+        "baseline_values": [
+          0.7088,
+          0.5742,
+          0.6165
+        ],
+        "cohens_d": 0.187319802403657,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.7763902082701972,
+        "t_pvalue_holm": 1.0,
+        "t_stat": 0.3244474150268966,
+        "ties": 0,
+        "wilcoxon_pvalue": 1.0,
+        "wilcoxon_stat": 3.0,
+        "wins": 1
+      },
+      {
+        "baseline": "SGD+Momentum",
+        "baseline_values": [
+          0.7363,
+          0.7157,
+          0.7436
+        ],
+        "cohens_d": -1.0920580503345771,
+        "filters": {
+          "benchmark": "finetune"
+        },
+        "losses": 2,
+        "metric": "final_test_accuracy",
+        "n": 3,
+        "reference": "A-Lumina",
+        "reference_values": [
+          0.6303,
+          0.719,
+          0.614
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "setting": "final_test_accuracy / benchmark=finetune",
+        "t_pvalue": 0.19910430491591313,
+        "t_pvalue_holm": 1.0,
+        "t_stat": -1.8915000279940979,
+        "ties": 0,
+        "wilcoxon_pvalue": 0.5,
+        "wilcoxon_stat": 1.0,
+        "wins": 1
+      }
+    ],
+    "env": {
+      "cpu_logical_count": 16,
+      "cpu_model": "AMD Ryzen 7 7730U with Radeon Graphics",
+      "cpu_physical_count": 8,
+      "cuda_peak_vram_claimed": false,
+      "device": "cpu",
+      "git_hash": "uncommitted",
+      "gpu_tokens_per_sec_claimed": false,
+      "honesty_label": "CPU-Verified Local Benchmarks",
+      "mkl_num_threads": "4",
+      "omp_num_threads": "4",
+      "os": "Windows-11-10.0.26300-SP0",
+      "os_release": "11",
+      "os_system": "Windows",
+      "profile": "cpu-laptop",
+      "python_executable": "C:\\Users\\jhapr\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "ram_total_bytes": 14861852672,
+      "ram_total_gb": 13.841,
+      "thread_count": 4,
+      "timestamp_utc": "2026-12-31T06:29:54.599383+00:00",
+      "torch_cuda_available": false,
+      "torch_version": "2.16.0+cpu"
+    },
+    "finetune": {
+      "A-Lumina": {
+        "ci95_high": 0.794804992837746,
+        "ci95_low": 0.5140616738289207,
+        "iqr": 0.05249999999999999,
+        "mean": 0.6544333333333333,
+        "median": 0.6303,
+        "n": 3,
+        "std": 0.056507197181716
+      },
+      "Adafactor": {
+        "ci95_high": 0.8041508476380363,
+        "ci95_low": 0.46218248569529696,
+        "iqr": 0.06729999999999992,
+        "mean": 0.6331666666666667,
+        "median": 0.6165,
+        "n": 3,
+        "std": 0.06883039541752851
+      },
+      "AdamW": {
+        "ci95_high": 0.7689886212188923,
+        "ci95_low": 0.6431447121144409,
+        "iqr": 0.02375000000000005,
+        "mean": 0.7060666666666666,
+        "median": 0.6959,
+        "n": 3,
+        "std": 0.02532949532330507
+      },
+      "C-AdamW": {
+        "ci95_high": 0.7895762720170336,
+        "ci95_low": 0.7221570613162995,
+        "iqr": 0.012449999999999961,
+        "mean": 0.7558666666666666,
+        "median": 0.7621,
+        "n": 3,
+        "std": 0.013569942274502641
+      },
+      "C-Lion": {
+        "ci95_high": 0.7053449332667568,
+        "ci95_low": 0.6287217333999099,
+        "iqr": 0.014499999999999957,
+        "mean": 0.6670333333333334,
+        "median": 0.6731,
+        "n": 3,
+        "std": 0.01542249439401208
+      },
+      "Lion": {
+        "ci95_high": 0.7935468292184141,
+        "ci95_low": 0.6665198374482527,
+        "iqr": 0.024449999999999972,
+        "mean": 0.7300333333333334,
+        "median": 0.7214,
+        "n": 3,
+        "std": 0.025567622754830658
+      },
+      "SGD+Momentum": {
+        "ci95_high": 0.7678089145816924,
+        "ci95_low": 0.6959244187516407,
+        "iqr": 0.013950000000000018,
+        "mean": 0.7318666666666666,
+        "median": 0.7363,
+        "n": 3,
+        "std": 0.014468701853771594
+      }
+    },
+    "honesty_label": "CPU-Verified Local Benchmarks",
+    "integrity": {
+      "determinism": {
+        "checksum_a": "dd563c2933cd73695b494a8e990f01fb805b14a6638ebb896b5920f8d2fcd07e",
+        "checksum_b": "dd563c2933cd73695b494a8e990f01fb805b14a6638ebb896b5920f8d2fcd07e",
+        "final_loss_a": 1.403491735458374,
+        "final_loss_b": 1.403491735458374,
+        "passed": true,
+        "seed": 123,
+        "steps": 25
+      },
+      "device": "cpu",
+      "fp16_writeback": {
+        "momentum_dtype": "torch.float32",
+        "param_dtype": "torch.float16",
+        "passed": true
+      },
+      "memory": {
+        "adamw_state_bytes": 25760,
+        "alumina_state_bytes": 12880,
+        "expected_adamw_bytes": 25760,
+        "expected_alumina_bytes": 12880,
+        "expected_ratio": 0.5,
+        "note": "Bytes count parameter-shaped state tensors and exclude the scalar step counter.",
+        "param_bytes": 12880,
+        "passed": true,
+        "ratio": 0.5
+      },
+      "nan_inf": {
+        "modes": {
+          "ill": {
+            "passed": true,
+            "steps": 12
+          },
+          "normal": {
+            "passed": true,
+            "steps": 12
+          },
+          "spiked": {
+            "passed": true,
+            "steps": 12
+          },
+          "zero": {
+            "passed": true,
+            "steps": 12
+          }
+        },
+        "passed": true
+      },
+      "passed": true,
+      "sparse_guard": {
+        "passed": true,
+        "raised_runtime_error": true
+      }
+    },
+    "nlp": {
+      "A-Lumina": {
+        "loss": {
+          "ci95_high": 2.524237047028397,
+          "ci95_low": 2.476777932651982,
+          "iqr": 0.009531247615814475,
+          "mean": 2.5005074898401896,
+          "median": 2.501241683959961,
+          "n": 3,
+          "std": 0.009552432248809455
+        },
+        "perplexity": {
+          "ci95_high": 12.478127686246017,
+          "ci95_low": 11.899969561600214,
+          "iqr": 0.11613242759766607,
+          "mean": 12.189048623923115,
+          "median": 12.197630163292061,
+          "n": 3,
+          "std": 0.11636998261228242
+        }
+      },
+      "Adafactor": {
+        "loss": {
+          "ci95_high": 2.5685133566573755,
+          "ci95_low": 2.499686579891494,
+          "iqr": 0.012783712148666027,
+          "mean": 2.5340999682744347,
+          "median": 2.5279367089271547,
+          "n": 3,
+          "std": 0.013853253070536543
+        },
+        "perplexity": {
+          "ci95_high": 13.041295333623765,
+          "ci95_low": 12.170482931381638,
+          "iqr": 0.16164146560376302,
+          "mean": 12.605889132502702,
+          "median": 12.527631302360318,
+          "n": 3,
+          "std": 0.17527458283070604
+        }
+      },
+      "AdamW": {
+        "loss": {
+          "ci95_high": 2.6023714509116296,
+          "ci95_low": 2.4666780187182944,
+          "iqr": 0.026621228456497725,
+          "mean": 2.534524734814962,
+          "median": 2.541572606563568,
+          "n": 3,
+          "std": 0.02731197862974456
+        },
+        "perplexity": {
+          "ci95_high": 13.465039094302098,
+          "ci95_low": 11.76208403242815,
+          "iqr": 0.3345638927009382,
+          "mean": 12.613561563365124,
+          "median": 12.699626791841329,
+          "n": 3,
+          "std": 0.3427658325500079
+        }
+      },
+      "C-AdamW": {
+        "loss": {
+          "ci95_high": 2.5730279358520294,
+          "ci95_low": 2.479654980471315,
+          "iqr": 0.016292130947113126,
+          "mean": 2.526341458161672,
+          "median": 2.5155232787132262,
+          "n": 3,
+          "std": 0.0187938363761089
+        },
+        "perplexity": {
+          "ci95_high": 13.096281740680473,
+          "ci95_low": 11.921999246873133,
+          "iqr": 0.20489077119123422,
+          "mean": 12.509140493776803,
+          "median": 12.37308165565265,
+          "n": 3,
+          "std": 0.2363561585681853
+        }
+      },
+      "C-Lion": {
+        "loss": {
+          "ci95_high": 2.5779166303015746,
+          "ci95_low": 2.45907541891565,
+          "iqr": 0.023701024055481135,
+          "mean": 2.5184960246086123,
+          "median": 2.5147671341896056,
+          "n": 3,
+          "std": 0.02392001273194088
+        },
+        "perplexity": {
+          "ci95_high": 13.151791980761905,
+          "ci95_low": 11.672787372632454,
+          "iqr": 0.29470426071832456,
+          "mean": 12.41228967669718,
+          "median": 12.363729354009855,
+          "n": 3,
+          "std": 0.29768973779785746
+        }
+      },
+      "Lion": {
+        "loss": {
+          "ci95_high": 2.565556853455641,
+          "ci95_low": 2.4736114249206205,
+          "iqr": 0.017980068922042847,
+          "mean": 2.519584139188131,
+          "median": 2.514523446559906,
+          "n": 3,
+          "std": 0.018506507932331176
+        },
+        "perplexity": {
+          "ci95_high": 12.99803257410271,
+          "ci95_low": 11.851669098680228,
+          "iqr": 0.2239521085094225,
+          "mean": 12.42485083639147,
+          "median": 12.360716833181266,
+          "n": 3,
+          "std": 0.23073669990194545
+        }
+      },
+      "SGD+Momentum": {
+        "loss": {
+          "ci95_high": 3.0928499283137016,
+          "ci95_low": 2.903818044886779,
+          "iqr": 0.033599662780761985,
+          "mean": 2.9983339866002403,
+          "median": 3.018947792053223,
+          "n": 3,
+          "std": 0.03804778666914767
+        },
+        "perplexity": {
+          "ci95_high": 21.936706213650776,
+          "ci95_low": 18.186711280533178,
+          "iqr": 0.6669607933803725,
+          "mean": 20.061708747091977,
+          "median": 20.469741923645973,
+          "n": 3,
+          "std": 0.7547880528884494
+        }
+      }
+    },
+    "profile": "cpu-laptop",
+    "sensitivity": {
+      "A-Lumina": [
+        {
+          "beta": 0.9,
+          "final_loss": 3966.25390625,
+          "final_test_accuracy": 0.5592,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 4192.8525390625,
+          "final_test_accuracy": 0.3957,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3080.134765625,
+          "final_test_accuracy": 0.6471,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3733.240966796875,
+          "final_test_accuracy": 0.5529,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 1306.718505859375,
+          "final_test_accuracy": 0.695,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 2505.501220703125,
+          "final_test_accuracy": 0.5688,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 19.251516342163086,
+          "final_test_accuracy": 0.6531,
+          "lr": 0.01
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 41.57862091064453,
+          "final_test_accuracy": 0.6725,
+          "lr": 0.01
+        }
+      ],
+      "AdamW": [
+        {
+          "beta": 0.9,
+          "final_loss": 3960.18408203125,
+          "final_test_accuracy": 0.5709,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3954.861328125,
+          "final_test_accuracy": 0.5612,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3120.8857421875,
+          "final_test_accuracy": 0.6075,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3075.61572265625,
+          "final_test_accuracy": 0.6547,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 1636.5670166015625,
+          "final_test_accuracy": 0.7116,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 1437.57421875,
+          "final_test_accuracy": 0.6212,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 244.89523315429688,
+          "final_test_accuracy": 0.7004,
+          "lr": 0.01
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 49.79864501953125,
+          "final_test_accuracy": 0.7069,
+          "lr": 0.01
+        }
+      ],
+      "C-AdamW": [
+        {
+          "beta": 0.9,
+          "final_loss": 3979.55419921875,
+          "final_test_accuracy": 0.5889,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3974.69873046875,
+          "final_test_accuracy": 0.5788,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3166.912109375,
+          "final_test_accuracy": 0.7138,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3107.3193359375,
+          "final_test_accuracy": 0.6802,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 1703.4571533203125,
+          "final_test_accuracy": 0.7608,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 1501.97412109375,
+          "final_test_accuracy": 0.7513,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 272.8322448730469,
+          "final_test_accuracy": 0.7341,
+          "lr": 0.01
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 61.75057601928711,
+          "final_test_accuracy": 0.7319,
+          "lr": 0.01
+        }
+      ],
+      "C-Lion": [
+        {
+          "beta": 0.9,
+          "final_loss": 4251.14111328125,
+          "final_test_accuracy": 0.5197,
+          "lr": 0.0001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 4251.14111328125,
+          "final_test_accuracy": 0.5573,
+          "lr": 0.0001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3973.67236328125,
+          "final_test_accuracy": 0.5742,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3973.67236328125,
+          "final_test_accuracy": 0.5872,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3096.7626953125,
+          "final_test_accuracy": 0.7019,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3095.88671875,
+          "final_test_accuracy": 0.7219,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 1438.833251953125,
+          "final_test_accuracy": 0.7181,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 1434.239013671875,
+          "final_test_accuracy": 0.7511,
+          "lr": 0.003
+        }
+      ],
+      "Lion": [
+        {
+          "beta": 0.9,
+          "final_loss": 4244.080078125,
+          "final_test_accuracy": 0.471,
+          "lr": 0.0001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 4244.080078125,
+          "final_test_accuracy": 0.3953,
+          "lr": 0.0001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3953.677734375,
+          "final_test_accuracy": 0.578,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3953.677734375,
+          "final_test_accuracy": 0.5489,
+          "lr": 0.0003
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 3064.664306640625,
+          "final_test_accuracy": 0.6773,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 3065.106689453125,
+          "final_test_accuracy": 0.5893,
+          "lr": 0.001
+        },
+        {
+          "beta": 0.9,
+          "final_loss": 1365.094482421875,
+          "final_test_accuracy": 0.7272,
+          "lr": 0.003
+        },
+        {
+          "beta": 0.99,
+          "final_loss": 1367.805908203125,
+          "final_test_accuracy": 0.6882,
+          "lr": 0.003
+        }
+      ]
+    },
+    "synthetic": {
+      "beale": {
+        "A-Lumina": {
+          "ci95_high": 0.007211169177893781,
+          "ci95_low": -0.0038843373946481526,
+          "iqr": 0.0020738925304613076,
+          "mean": 0.0016634158916228141,
+          "median": 0.0007067061378620565,
+          "n": 3,
+          "std": 0.0022332712313126975
+        },
+        "Adafactor": {
+          "ci95_high": 8.928003644152768e-05,
+          "ci95_low": 7.460038778324388e-05,
+          "iqr": 2.9381080821622163e-06,
+          "mean": 8.194021211238578e-05,
+          "median": 8.230101957451552e-05,
+          "n": 3,
+          "std": 2.9546769063661284e-06
+        },
+        "AdamW": {
+          "ci95_high": 5.6457761005234735e-06,
+          "ci95_low": -3.0711164280997474e-06,
+          "iqr": 1.6204808748199184e-06,
+          "mean": 1.2873298362118628e-06,
+          "median": 5.107135621074121e-07,
+          "n": 3,
+          "std": 1.7545107276845123e-06
+        },
+        "C-AdamW": {
+          "ci95_high": 1.0050106142561012e-05,
+          "ci95_low": -5.482968084004066e-06,
+          "iqr": 2.896582184774843e-06,
+          "mean": 2.2835690292784725e-06,
+          "median": 9.24886705888639e-07,
+          "n": 3,
+          "std": 3.126451917921336e-06
+        },
+        "C-Lion": {
+          "ci95_high": 2.2152936382082916e-05,
+          "ci95_low": -1.1439167757812047e-05,
+          "iqr": 6.476567127933208e-06,
+          "mean": 5.356884312135435e-06,
+          "median": 3.1149988899414893e-06,
+          "n": 3,
+          "std": 6.761320835998636e-06
+        },
+        "Lion": {
+          "ci95_high": 2.4049798712933184e-05,
+          "ci95_low": -5.444968941333761e-06,
+          "iqr": 5.463089564727852e-06,
+          "mean": 9.302414885799712e-06,
+          "median": 1.198522932099877e-05,
+          "n": 3,
+          "std": 5.936620887552336e-06
+        },
+        "SGD+Momentum": {
+          "ci95_high": 0.00011409667094116752,
+          "ci95_low": -3.57978991727084e-05,
+          "iqr": 2.7420629066909896e-05,
+          "mean": 3.914938588422956e-05,
+          "median": 5.3680210839957e-05,
+          "n": 3,
+          "std": 3.0170342289167974e-05
+        }
+      },
+      "noisy_quadratic": {
+        "A-Lumina": {
+          "ci95_high": 5.621980835259176,
+          "ci95_low": 3.081621637681904,
+          "iqr": 0.4993875026702881,
+          "mean": 4.35180123647054,
+          "median": 4.478588581085205,
+          "n": 3,
+          "std": 0.511316096841372
+        },
+        "Adafactor": {
+          "ci95_high": 458.6130961774211,
+          "ci95_low": 172.6995055478393,
+          "iqr": 57.49189758300781,
+          "mean": 315.6563008626302,
+          "median": 312.72662353515625,
+          "n": 3,
+          "std": 57.54785438769542
+        },
+        "AdamW": {
+          "ci95_high": 673.2189190517701,
+          "ci95_low": 407.24240500421945,
+          "iqr": 53.45320129394531,
+          "mean": 540.2306620279948,
+          "median": 536.815185546875,
+          "n": 3,
+          "std": 53.53497770865183
+        },
+        "C-AdamW": {
+          "ci95_high": 677.199042136203,
+          "ci95_low": 426.29261639244277,
+          "iqr": 50.4000244140625,
+          "mean": 551.7458292643229,
+          "median": 548.0470581054688,
+          "n": 3,
+          "std": 50.50171424815473
+        },
+        "C-Lion": {
+          "ci95_high": 1460.3203168923262,
+          "ci95_low": 835.5301876649653,
+          "iqr": 120.40673828125,
+          "mean": 1147.9252522786458,
+          "median": 1189.8262939453125,
+          "n": 3,
+          "std": 125.75593661172913
+        },
+        "Lion": {
+          "ci95_high": 1780.7499628584806,
+          "ci95_low": 1306.849809276936,
+          "iqr": 92.968017578125,
+          "mean": 1543.7998860677083,
+          "median": 1519.161376953125,
+          "n": 3,
+          "std": 95.3852419976414
+        },
+        "SGD+Momentum": {
+          "ci95_high": 0.22368639241337213,
+          "ci95_low": -0.06973770042935441,
+          "iqr": 0.05651196092367172,
+          "mean": 0.07697434599200885,
+          "median": 0.057160940021276474,
+          "n": 3,
+          "std": 0.059059546388025956
+        }
+      },
+      "rosenbrock": {
+        "A-Lumina": {
+          "ci95_high": 20.32945270392232,
+          "ci95_low": 16.682975579769085,
+          "iqr": 0.7335672378540039,
+          "mean": 18.506214141845703,
+          "median": 18.533662796020508,
+          "n": 3,
+          "std": 0.7339522899444887
+        },
+        "Adafactor": {
+          "ci95_high": 210.00218389094954,
+          "ci95_low": 130.83400792220152,
+          "iqr": 15.604240417480469,
+          "mean": 170.41809590657553,
+          "median": 174.1461181640625,
+          "n": 3,
+          "std": 15.934739767902386
+        },
+        "AdamW": {
+          "ci95_high": 378.75519543618884,
+          "ci95_low": 252.66004707683203,
+          "iqr": 24.779800415039062,
+          "mean": 315.70762125651044,
+          "median": 322.0436706542969,
+          "n": 3,
+          "std": 25.380064028437015
+        },
+        "C-AdamW": {
+          "ci95_high": 416.20615224248417,
+          "ci95_low": 279.9287964879846,
+          "iqr": 26.77191162109375,
+          "mean": 348.0674743652344,
+          "median": 354.9612121582031,
+          "n": 3,
+          "std": 27.4295090626192
+        },
+        "C-Lion": {
+          "ci95_high": 1453.049824961174,
+          "ci95_low": 1157.748270741951,
+          "iqr": 58.09906005859375,
+          "mean": 1305.3990478515625,
+          "median": 1319.881591796875,
+          "n": 3,
+          "std": 59.43743634308275
+        },
+        "Lion": {
+          "ci95_high": 1385.351017306401,
+          "ci95_low": 1081.4977782665155,
+          "iqr": 59.6436767578125,
+          "mean": 1233.4243977864583,
+          "median": 1249.045654296875,
+          "n": 3,
+          "std": 61.158694544713754
+        },
+        "SGD+Momentum": {
+          "ci95_high": 12.485091046886089,
+          "ci95_low": 11.769464337431947,
+          "iqr": 0.14294672012329102,
+          "mean": 12.127277692159018,
+          "median": 12.147724151611328,
+          "n": 3,
+          "std": 0.14403925878769214
+        }
+      },
+      "sparse_quadratic": {
+        "A-Lumina": {
+          "ci95_high": 455.3203350563705,
+          "ci95_low": 107.8769102235774,
+          "iqr": 68.18606567382812,
+          "mean": 281.59862263997394,
+          "median": 263.6653747558594,
+          "n": 3,
+          "std": 69.93240012204949
+        },
+        "Adafactor": {
+          "ci95_high": 2527.3824213737034,
+          "ci95_low": 1638.2868494596296,
+          "iqr": 177.795654296875,
+          "mean": 2082.8346354166665,
+          "median": 2106.3134765625,
+          "n": 3,
+          "std": 178.95456594626845
+        },
+        "AdamW": {
+          "ci95_high": 2474.449211929307,
+          "ci95_low": 1865.843756820693,
+          "iqr": 112.7147216796875,
+          "mean": 2170.146484375,
+          "median": 2225.538818359375,
+          "n": 3,
+          "std": 122.49833256623057
+        },
+        "C-AdamW": {
+          "ci95_high": 1941.2234774254339,
+          "ci95_low": 1354.7106046058161,
+          "iqr": 110.2222900390625,
+          "mean": 1647.967041015625,
+          "median": 1599.1513671875,
+          "n": 3,
+          "std": 118.05160197949722
+        },
+        "C-Lion": {
+          "ci95_high": 2734.1769390235936,
+          "ci95_low": 1715.1816221743234,
+          "iqr": 203.7452392578125,
+          "mean": 2224.6792805989585,
+          "median": 2197.49951171875,
+          "n": 3,
+          "std": 205.10040808713524
+        },
+        "Lion": {
+          "ci95_high": 2052.329546298717,
+          "ci95_low": 1236.823774013783,
+          "iqr": 159.35626220703125,
+          "mean": 1644.57666015625,
+          "median": 1690.0135498046875,
+          "n": 3,
+          "std": 164.1426255129645
+        },
+        "SGD+Momentum": {
+          "ci95_high": 1.0856806160701172e+22,
+          "ci95_low": -6.567930593761152e+21,
+          "iqr": 3.095881041406553e+21,
+          "mean": 2.1444377834700103e+21,
+          "median": 2.414667392475149e+20,
+          "n": 3,
+          "std": 3.5072002393508225e+21
+        }
+      }
+    },
+    "vision": {
+      "A-Lumina": {
+        "accuracy": {
+          "ci95_high": 0.8635984373034368,
+          "ci95_low": 0.8240015626965632,
+          "iqr": 0.007000000000000117,
+          "mean": 0.8438,
+          "median": 0.8482,
+          "n": 3,
+          "std": 0.0079699435380685
+        },
+        "loss": {
+          "ci95_high": 0.49801042787484706,
+          "ci95_low": 0.3812488220507664,
+          "iqr": 0.021478020954132038,
+          "mean": 0.4396296249628067,
+          "median": 0.428613751578331,
+          "n": 3,
+          "std": 0.023501435784292767
+        },
+        "state_bytes": {
+          "ci95_high": 423464.0,
+          "ci95_low": 423464.0,
+          "iqr": 0.0,
+          "mean": 423464.0,
+          "median": 423464.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.02522794059261168,
+          "ci95_low": 0.023084922185790953,
+          "iqr": 0.000398924167590544,
+          "mean": 0.024156431389201316,
+          "median": 0.023966996666179814,
+          "n": 3,
+          "std": 0.00043134050030397663
+        }
+      },
+      "Adafactor": {
+        "accuracy": {
+          "ci95_high": 0.8355510371045004,
+          "ci95_low": 0.8191156295621661,
+          "iqr": 0.003149999999999986,
+          "mean": 0.8273333333333333,
+          "median": 0.8285,
+          "n": 3,
+          "std": 0.003308070938376818
+        },
+        "loss": {
+          "ci95_high": 0.49912703027062166,
+          "ci95_low": 0.4670790674434846,
+          "iqr": 0.005996260273456566,
+          "mean": 0.48310304885705313,
+          "median": 0.48584873113632204,
+          "n": 3,
+          "std": 0.006450520572097437
+        },
+        "state_bytes": {
+          "ci95_high": 19984.0,
+          "ci95_low": 19984.0,
+          "iqr": 0.0,
+          "mean": 19984.0,
+          "median": 19984.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.016699116399009513,
+          "ci95_low": 0.01594833554418451,
+          "iqr": 0.0001339547909083201,
+          "mean": 0.016323725971597012,
+          "median": 0.016242964165455002,
+          "n": 3,
+          "std": 0.00015111498273096948
+        }
+      },
+      "AdamW": {
+        "accuracy": {
+          "ci95_high": 0.8616353432900359,
+          "ci95_low": 0.8260979900432974,
+          "iqr": 0.00714999999999999,
+          "mean": 0.8438666666666667,
+          "median": 0.8441,
+          "n": 3,
+          "std": 0.007152854907890497
+        },
+        "loss": {
+          "ci95_high": 0.471378370870883,
+          "ci95_low": 0.38804022166159274,
+          "iqr": 0.015368809461593635,
+          "mean": 0.4297092962662379,
+          "median": 0.42194881699085235,
+          "n": 3,
+          "std": 0.016774059830718877
+        },
+        "state_bytes": {
+          "ci95_high": 846928.0,
+          "ci95_low": 846928.0,
+          "iqr": 0.0,
+          "mean": 846928.0,
+          "median": 846928.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.020261650770698626,
+          "ci95_low": 0.018764646451616577,
+          "iqr": 0.0002968262506935111,
+          "mean": 0.0195131486111576,
+          "median": 0.019572965000164307,
+          "n": 3,
+          "std": 0.00030131266716837044
+        }
+      },
+      "C-AdamW": {
+        "accuracy": {
+          "ci95_high": 0.8760254484177793,
+          "ci95_low": 0.844507884915554,
+          "iqr": 0.005850000000000022,
+          "mean": 0.8602666666666666,
+          "median": 0.8631,
+          "n": 3,
+          "std": 0.0063437633415295
+        },
+        "loss": {
+          "ci95_high": 0.4190943005448964,
+          "ci95_low": 0.36913580588833617,
+          "iqr": 0.00936111482381824,
+          "mean": 0.3941150532166163,
+          "median": 0.3898751453399658,
+          "n": 3,
+          "std": 0.010055500228560053
+        },
+        "state_bytes": {
+          "ci95_high": 846928.0,
+          "ci95_low": 846928.0,
+          "iqr": 0.0,
+          "mean": 846928.0,
+          "median": 846928.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.02538635010743065,
+          "ci95_low": 0.012104906004200673,
+          "iqr": 0.002506576041014341,
+          "mean": 0.01874562805581566,
+          "median": 0.017672722915813212,
+          "n": 3,
+          "std": 0.0026732503678050597
+        }
+      },
+      "C-Lion": {
+        "accuracy": {
+          "ci95_high": 0.8536513435037627,
+          "ci95_low": 0.8505486564962375,
+          "iqr": 0.0005999999999999339,
+          "mean": 0.8521000000000001,
+          "median": 0.8523,
+          "n": 3,
+          "std": 0.0006244997998398155
+        },
+        "loss": {
+          "ci95_high": 0.4198869655182835,
+          "ci95_low": 0.41215573207031925,
+          "iqr": 0.0015301176071167433,
+          "mean": 0.41602134879430136,
+          "median": 0.4163484573364258,
+          "n": 3,
+          "std": 0.0015561201400780664
+        },
+        "state_bytes": {
+          "ci95_high": 423464.0,
+          "ci95_low": 423464.0,
+          "iqr": 0.0,
+          "mean": 423464.0,
+          "median": 423464.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.01598774765693367,
+          "ci95_low": 0.014644467065477468,
+          "iqr": 0.0002691133327971315,
+          "mean": 0.01531610736120557,
+          "median": 0.015346192084568127,
+          "n": 3,
+          "std": 0.0002703716032131173
+        }
+      },
+      "Lion": {
+        "accuracy": {
+          "ci95_high": 0.8637664335637872,
+          "ci95_low": 0.8432335664362126,
+          "iqr": 0.0040999999999999925,
+          "mean": 0.8534999999999999,
+          "median": 0.8541,
+          "n": 3,
+          "std": 0.004132795663954358
+        },
+        "loss": {
+          "ci95_high": 0.4395708517867667,
+          "ci95_low": 0.38949777361568383,
+          "iqr": 0.009882920622825642,
+          "mean": 0.41453431270122526,
+          "median": 0.41681621758937837,
+          "n": 3,
+          "std": 0.010078563264474014
+        },
+        "state_bytes": {
+          "ci95_high": 423464.0,
+          "ci95_low": 423464.0,
+          "iqr": 0.0,
+          "mean": 423464.0,
+          "median": 423464.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.016020941923301647,
+          "ci95_low": 0.013647572520398839,
+          "iqr": 0.00041398645826120663,
+          "mean": 0.014834257221850243,
+          "median": 0.01455901874966609,
+          "n": 3,
+          "std": 0.00047770487756705816
+        }
+      },
+      "SGD+Momentum": {
+        "accuracy": {
+          "ci95_high": 0.7446796062706365,
+          "ci95_low": 0.5659203937293635,
+          "iqr": 0.035949999999999926,
+          "mean": 0.6553,
+          "median": 0.657,
+          "n": 3,
+          "std": 0.03598013340720124
+        },
+        "loss": {
+          "ci95_high": 1.1011640252544959,
+          "ci95_low": 0.8407079997266851,
+          "iqr": 0.04985770006179813,
+          "mean": 0.9709360124905905,
+          "median": 0.9896431477546692,
+          "n": 3,
+          "std": 0.052423829865755035
+        },
+        "state_bytes": {
+          "ci95_high": 423464.0,
+          "ci95_low": 423464.0,
+          "iqr": 0.0,
+          "mean": 423464.0,
+          "median": 423464.0,
+          "n": 3,
+          "std": 0.0
+        },
+        "step_time": {
+          "ci95_high": 0.014610792817686685,
+          "ci95_low": 0.01365841357131879,
+          "iqr": 0.00018367291747078268,
+          "mean": 0.014134603194502738,
+          "median": 0.014197955417087845,
+          "n": 3,
+          "std": 0.0001916921195356848
+        }
+      }
+    },
+    "win_tie_loss": {
+      "Adafactor": {
+        "losses": 4,
+        "ties": 0,
+        "wins": 17
+      },
+      "AdamW": {
+        "losses": 7,
+        "ties": 0,
+        "wins": 14
+      },
+      "C-AdamW": {
+        "losses": 9,
+        "ties": 0,
+        "wins": 12
+      },
+      "C-Lion": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 13
+      },
+      "Lion": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 13
+      },
+      "SGD+Momentum": {
+        "losses": 11,
+        "ties": 0,
+        "wins": 10
+      }
+    }
+  },
+  "gpu_available": false,
+  "gpu_stats": null,
+  "merged_at_utc": "2026-12-31T07:54:10.142383+00:00"
+}

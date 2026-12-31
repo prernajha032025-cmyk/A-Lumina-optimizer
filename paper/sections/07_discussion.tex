@@ -1,0 +1,21 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The integrity gate confirms the memory claim that does not depend on task accuracy: A-Lumina stores one FP32 buffer per parameter and therefore half the AdamW state. Lion and C-Lion share that single-buffer layout. Adafactor stores less state on the convolutional model because its second moments are factored. Memory reduction alone does not determine accuracy.
+
+The neural-network results are mixed. On Fashion-MNIST, A-Lumina and AdamW were statistically indistinguishable at \(n=3\), while C-AdamW, Lion, and C-Lion posted higher mean accuracy. On the character-level Transformer, A-Lumina had the lowest mean perplexity among the seven optimizers, but the paired tests did not survive Holm correction at this sample size. The fine-tuning case is a practical warning: a learning rate selected for full-network Fashion-MNIST training left A-Lumina behind C-AdamW, Lion, and SGD when only the classifier head was updated.
+
+The synthetic suite shows the same split. A-Lumina improved on AdamW, C-AdamW, Lion, and C-Lion on Rosenbrock, the noisy quadratic, and the sparse quadratic. SGD with momentum was better on Rosenbrock and the noisy quadratic, then diverged on the sparse quadratic. Beale favored the adaptive and sign-based baselines. These rows are reported as measured, including the cases in which A-Lumina is not the best method.
+
+The ablation that moves vision accuracy most is the RMS scale. Without it, accuracy falls to \AblNoRMSVision{}. The agreement mask and cautious weight decay change vision accuracy by smaller amounts on this short CPU budget. Cautious masking and cautious decay remain prior art; the ablation only measures their contribution inside the single-state composition.
+
+A practitioner using the CPU-verified recipe would keep AdamW or C-AdamW when Fashion-MNIST accuracy is the only criterion, and would consider A-Lumina when optimizer-state bytes are the binding constraint and a modest accuracy gap is acceptable. If the paired accuracy difference is within the reported standard deviation and the state budget is not binding, the operational rule is to keep the incumbent optimizer.
+
+\subsection{Limitations}
+\begin{enumerate}
+  \item The local profile uses three seeds, short training budgets, Fashion-MNIST rather than ImageNet, and a character-level rather than subword corpus. The next step is the \texttt{gpu-full} protocol in Section~\ref{sec:repro} on CIFAR-10 and a longer Transformer run.
+  \item Learning-rate search used three rates per optimizer. A denser search could change the ranking, especially for Lion-family methods. The next step is a wider equal-budget search on the GPU profile.
+  \item On-the-fly RMS scaling uses the current gradient tensor only. A slowly varying scale may help the sparse and Beale regimes. The next step is an optional scalar RMS accumulator that still keeps state \(O(1)\) rather than \(O(d)\).
+  \item The fine-tuning case froze the convolutional backbone and reused full-network learning rates. The next step is a separate head-only learning-rate search.
+  \item No CUDA peak-memory or GPU throughput measurement is claimed. The next step is to execute Section~\ref{sec:repro} on a GPU runtime and merge those logs with \path{scripts/merge_gpu_results.py}.
+\end{enumerate}

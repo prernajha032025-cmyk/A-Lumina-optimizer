@@ -1,0 +1,67 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Notation and state}
+Let \(\theta_t \in \mathbb{R}^{d}\) be a parameter tensor at step \(t\) and \(g_t = \nabla_{\theta} \mathcal{L}_t\) the corresponding gradient. A-Lumina stores one state tensor \(m_t \in \mathbb{R}^{d}\) and a scalar step counter. For a model with parameter bytes \(B\), FP32 AdamW stores \(2B\) state bytes and A-Lumina stores \(B\) state bytes, excluding the scalar counter. The integrity gate checks the ratio \(B_{\mathrm{A\text{-}Lumina}} / B_{\mathrm{AdamW}} = 1/2\).
+
+The implementation symbols in \path{src/optimizers/alumina.py} are \(\beta\) (\texttt{beta}), \(\varepsilon\) (\texttt{eps}), \(\varepsilon_m\) (\texttt{mask\_eps}), \(\lambda\) (\texttt{weight\_decay}), and \(\tau\) (\texttt{update\_clip}). Default values are \(\beta=0.9\), \(\lambda=0.01\) on neural-network runs, \(\varepsilon=\varepsilon_m=10^{-8}\), and \(\tau=10\).
+
+\subsection{Update rule}
+The default A-Lumina step is
+\begin{align}
+  m_t &= \beta m_{t-1} + (1-\beta) g_t, \label{eq:ema} \\
+  \gamma_t &= \mathrm{rms}(g_t), \label{eq:gamma} \\
+  s_t &= \bigl(\gamma_t + \varepsilon\bigr)^{-1}, \label{eq:rms} \\
+  c_t &= \mathbb{I}(m_t \odot g_t > 0), \label{eq:mask} \\
+  \hat{c}_t &= c_t \big/ \bigl(\mathrm{mean}(c_t) + \varepsilon_m\bigr), \label{eq:rescale} \\
+  u_t &= \mathrm{clip}_{\mathrm{rms}}(m_t \odot \hat{c}_t \cdot s_t,\, \tau), \label{eq:update} \\
+  \theta_{t+1} &= \theta_t - \eta \lambda \,\mathbb{I}(u_t \odot \theta_t \ge 0) \odot \theta_t - \eta u_t. \label{eq:cwd}
+\end{align}
+Here \(\mathrm{rms}(g_t) = \bigl(d^{-1}\sum_i g_{t,i}^2\bigr)^{1/2}\) is computed from the current gradient tensor, \(\gamma_t\) is that scalar RMS, and \(s_t\) is the reciprocal RMS scale. The coefficient \(\beta\) is the momentum factor, \(\eta\) is the learning rate, \(\lambda\) is the weight-decay coefficient, \(\varepsilon\) and \(\varepsilon_m\) are positive stabilizers, and \(\tau\) is the update-RMS clip. Equation~\eqref{eq:mask}--\eqref{eq:rescale} is the published cautious mask of Liang et al.~\cite{liang2026cautious}. Equation~\eqref{eq:cwd} is the published cautious decay of Chen et al.~\cite{chen2025cwd}. The RMS scale in \eqref{eq:gamma}--\eqref{eq:rms} is an on-the-fly replacement for a second-moment buffer; it is not a claim of a new cautious rule.
+
+The three flags disable individual factors. Setting \texttt{use\_rms\_gate} to false keeps \(s_t=1\). Setting \texttt{use\_agreement\_mask} to false keeps \(\hat{c}_t=\mathbf{1}\). Setting \texttt{use\_cautious\_wd} to false restores ordinary decoupled decay \(\theta \leftarrow \theta - \eta\lambda\theta\). The prototype Lumina-1 disables all three flags and retains single-buffer momentum with ordinary decoupled decay.
+
+\begin{algorithm}[H]
+\caption{A-Lumina step for one parameter tensor}
+\label{alg:alumina}
+\begin{algorithmic}[1]
+\Require \(\theta\), gradient \(g\), state \(m\), \(\eta\), \(\beta\), \(\lambda\), \(\varepsilon\), \(\varepsilon_m\), \(\tau\), flags
+\State \(m \leftarrow \beta m + (1-\beta) g\)
+\State \(\gamma \leftarrow \mathrm{rms}(g)\)
+\State \(s \leftarrow 1\)
+\If{\texttt{use\_rms\_gate}}
+  \State \(s \leftarrow \bigl(\gamma+\varepsilon\bigr)^{-1}\)
+  \State \(u \leftarrow m \cdot s\)
+\Else
+  \State \(u \leftarrow m\)
+\EndIf
+\If{\texttt{use\_agreement\_mask}}
+  \State \(c \leftarrow \mathbb{I}(m \odot g > 0)\)
+  \State \(u \leftarrow u \odot c / \bigl(\mathrm{mean}(c)+\varepsilon_m\bigr)\)
+\EndIf
+\State \(u \leftarrow \mathrm{clip}_{\mathrm{rms}}(u,\tau)\)
+\If{\(\lambda > 0\)}
+  \If{\texttt{use\_cautious\_wd}}
+    \State \(\theta \leftarrow \theta - \eta\lambda \,\mathbb{I}(u \odot \theta \ge 0) \odot \theta\)
+  \Else
+    \State \(\theta \leftarrow \theta - \eta\lambda \theta\)
+  \EndIf
+\EndIf
+\State \(\theta \leftarrow \theta - \eta u\)
+\end{algorithmic}
+\end{algorithm}
+
+Figure~\ref{fig:method} summarizes the same path. Arithmetic is performed in float32 even when parameters are float16 or bfloat16, and a non-finite candidate update leaves the parameter unchanged. Sparse gradients raise a runtime error.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_method.pdf}
+\caption{A-Lumina update path. The only parameter-shaped optimizer state is the momentum buffer \(m_t\). The scalar \(\gamma_t=\mathrm{rms}(g_t)\) produces the scale \(s_t=1/(\gamma_t+\varepsilon)\).}
+\label{fig:method}
+\end{figure}
+
+\subsection{Baselines}
+AdamW uses the PyTorch implementation with an added byte counter. Lion follows Chen et al.~\cite{chen2023lion}. C-AdamW and C-Lion follow Algorithm~1 of Liang et al.~\cite{liang2026cautious}, including the \(\mathrm{dim}/(\mathrm{nnz}+1)\) rescale. Adafactor is implemented locally with factored second moments for tensors of rank at least two \cite{shazeer2018adafactor}; a HuggingFace Adafactor fallback is used only if that package is importable and requested. SGD+Momentum uses classical momentum \cite{sutskever2013momentum}. All neural-network runs use weight decay \(0.01\).
+
+\subsection{Memory and compute measurements}
+On the CPU-laptop profile the recorded quantities are exact optimizer-state bytes from \texttt{state\_memory\_bytes()}, process resident-set deltas from the operating system, mean step time, and CPU tokens or images per second. CUDA peak allocated memory and GPU tokens per second are not reported from CPU runs.

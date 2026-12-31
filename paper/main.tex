@@ -1,0 +1,87 @@
+\documentclass[12pt, a4paper]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{hypertexnames=false,pdftitle={A-Lumina: Agreement-Gated, RMS-Scaled Single-State Optimization with Cautious Baselines},pdfauthor={Prerna Jha and Ashok Kumar Patel}}
+\usepackage{orcidlink}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{pdflscape}
+
+\journal{Journal placeholder for SCI submission}
+
+\begin{document}
+
+\input{generated/numbers.tex}
+
+\begin{frontmatter}
+
+\title{A-Lumina: Agreement-Gated, RMS-Scaled Single-State Optimization with Cautious Baselines}
+
+\author[a]{Prerna Jha}
+\ead{prernajha032025@gmail.com}
+\ead{prerna.24phd10045@vitbhopal.ac.in}
+
+\author[a]{Ashok Kumar Patel\orcidlink{0000-0001-7519-5963}\corref{cor1}}
+\ead{dr.ashok03012025@gmail.com}
+\ead{ashok.patel@vitbhopal.ac.in}
+
+\cortext[cor1]{Corresponding author}
+
+\address[a]{
+School of Computing Science \& Engineering,
+VIT Bhopal University,
+Kothrikalan, Sehore,
+Madhya Pradesh -- 466114, India
+}
+
+\input{sections/01_abstract}
+
+\begin{keyword}
+optimizer \sep single-state momentum \sep RMS scaling \sep cautious optimization \sep memory efficiency \sep reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/02_introduction}
+\input{sections/03_related_work}
+\input{sections/04_methodology}
+\input{sections/05_experiments}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_reproducibility}
+\input{sections/09_conclusion}
+
+\section*{CRediT authorship contribution statement}
+CRediT roles have not been supplied by the authors.\\
+{}[CONFIRM WITH AUTHORS] Insert the confirmed CRediT statement here.
+
+\section*{Declaration of competing interest}
+No competing-interest declaration has been supplied by the authors.\\
+{}[CONFIRM WITH AUTHORS] Insert the confirmed competing-interest statement here.
+
+\section*{Funding}
+No funding statement has been supplied by the authors.\\
+{}[CONFIRM WITH AUTHORS] Insert the confirmed funding statement here.
+
+\section*{Data availability}
+The Fashion-MNIST cache and the public-domain character corpus are included
+in the accompanying repository. The corpus file is
+\path{data/nlp/corpus.txt}. Raw JSON and CSV logs are stored under
+\path{results/}. The provenance files are:
+\begin{itemize}
+  \item \path{results/integrity_report.json}
+  \item \path{results/stats_summary.json}
+  \item \path{results/env_manifest.json}
+  \item \path{results/checksums.sha256}
+\end{itemize}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,20 @@
+\section{Experimental protocol}
+\label{sec:experiments}
+
+\subsection{Hardware and profiles}
+The local machine is a CPU-only laptop. The environment manifest records the CPU model \CpuModel{}, RAM \(\RamGB{}\)~GB, operating system, PyTorch version \TorchVersion{}, and pinned thread count \ThreadCount{}. Device selection is automatic: CUDA is used only when \texttt{torch.cuda.is\_available()} is true. The default profile is \texttt{cpu-laptop}. The \texttt{gpu-full} profile is reserved for later cluster execution.
+
+\subsection{Learning-rate search budget}
+Each optimizer receives a family-specific grid of three learning rates. The grid cardinality is identical across A-Lumina, AdamW, C-AdamW, Lion, C-Lion, Adafactor, and SGD with momentum. Selection uses seed \(0\) and a reduced step budget: Rosenbrock final loss for the synthetic suite, validation accuracy for vision, and validation loss for the language model. The selected rate is then frozen for the three-seed evaluation. Sensitivity heatmaps use a four-by-two learning-rate and \(\beta\) grid with equal cardinality for A-Lumina, AdamW, C-AdamW, Lion, and C-Lion.
+
+\subsection{Synthetic suite}
+Four objectives are minimized from perturbed starts. Rosenbrock's function is evaluated in dimension \(20\) \cite{rosenbrock1960}. The Beale function uses its standard two-dimensional form. The noisy quadratic uses a rotated spectrum with condition number \(10^{4}\) and additive Gaussian noise of standard deviation \(0.05\). The sparse quadratic uses the same spectrum, noise standard deviation \(0.01\), and a coordinate mask that zeros \(90\%\) of gradient entries at every step. The CPU-laptop budget is \(400\) steps.
+
+\subsection{Vision, language, and fine-tuning}
+The CPU vision task trains a compact convolutional network on Fashion-MNIST \cite{xiao2017fashion} with batch size \(64\), three epochs, and at most \(80\) mini-batches per epoch. The CPU language task trains a two-layer Transformer with width \(64\) on a public-domain character corpus excerpted from \emph{Alice's Adventures in Wonderland} \cite{carroll1865alice}, with sequence length \(64\), batch size \(32\), and \(250\) steps. If a torchvision download fails, a synthetic image fallback is recorded in the run metadata. The fine-tuning case study first trains the same convolutional network for a shared number of AdamW steps, freezes the convolutional backbone, and fine-tunes the classifier head with each optimizer at the vision-selected learning rate. This setting matches a practical transfer step in which a pretrained encoder is held fixed.
+
+\subsection{Ablations and failure cases}
+The ablation set is A-Lumina, without RMS scaling, without the agreement mask, without cautious weight decay, and Lumina-1. Each variant is run on Rosenbrock and on the vision task with three seeds, using the A-Lumina learning rate selected for that task. Failure-case reporting uses the noisy and sparse quadratics, where agreement masks can discard a large fraction of coordinates and RMS scaling can amplify small residual gradients.
+
+\subsection{Statistical analysis}
+For each metric the analysis reports mean, standard deviation, median, interquartile range, and a Student \(t\) \(95\%\) confidence interval. Paired comparisons of A-Lumina against each baseline use a paired \(t\)-test, a Wilcoxon signed-rank test \cite{wilcoxon1945}, Holm--Bonferroni correction across the family of paired \(t\)-tests \cite{holm1979}, and Cohen's \(d\) on the paired differences \cite{cohen1988}. Win/tie/loss counts are taken over matched seeds. Tests with fewer than two seeds, or with zero paired variance, are reported as unavailable rather than as significant.

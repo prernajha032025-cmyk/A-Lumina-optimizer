@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "benchmark": "vision",
+  "cpu_images_per_sec": 743.8631796188679,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 20.648958599980688,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8514,
+  "final_test_loss": 0.4173879121303558,
+  "finite": true,
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.3146591186523438
+    },
+    {
+      "step": 20,
+      "train_loss": 0.9996695518493652
+    },
+    {
+      "step": 40,
+      "train_loss": 1.0310386419296265
+    },
+    {
+      "step": 60,
+      "train_loss": 0.6660487651824951
+    },
+    {
+      "step": 80,
+      "train_loss": 0.5072180032730103
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.8049,
+      "test_loss": 0.5318136933803559
+    },
+    {
+      "step": 100,
+      "train_loss": 0.6089367866516113
+    },
+    {
+      "step": 120,
+      "train_loss": 0.5346353650093079
+    },
+    {
+      "step": 140,
+      "train_loss": 0.22670015692710876
+    },
+    {
+      "step": 160,
+      "train_loss": 0.41466599702835083
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.8333,
+      "test_loss": 0.458062859249115
+    },
+    {
+      "step": 180,
+      "train_loss": 0.5940060019493103
+    },
+    {
+      "step": 200,
+      "train_loss": 0.46595484018325806
+    },
+    {
+      "step": 220,
+      "train_loss": 0.521248459815979
+    },
+    {
+      "step": 240,
+      "train_loss": 0.6419034004211426
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8514,
+      "test_loss": 0.4173879121303558
+    }
+  ],
+  "lr": 0.001,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.015346192084568127,
+  "n_params": 105866,
+  "optimizer": "C-Lion",
+  "optimizer_state_bytes": 423464,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 16384,
+  "seed": 0,
+  "steps": 240
+}

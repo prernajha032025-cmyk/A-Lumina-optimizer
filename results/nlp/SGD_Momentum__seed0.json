@@ -1,0 +1,78 @@
+{
+  "batch_size": 32,
+  "benchmark": "nlp",
+  "cpu_tokens_per_sec": 60017.62956782983,
+  "dataset_meta": {
+    "fallback": false,
+    "n_chars": 8624,
+    "profile": "cpu-laptop",
+    "seq_len": 64,
+    "source": "C:\\Users\\jhapr\\A-Lumina-optimizer\\data\\nlp\\corpus.txt",
+    "task": "char_lm",
+    "vocab_size": 59
+  },
+  "device": "cpu",
+  "elapsed_sec": 8.51376510001137,
+  "eval_n_tokens": 40960,
+  "final_val_loss": 3.018947792053223,
+  "final_val_perplexity": 20.469741923645973,
+  "finite": true,
+  "gpu_tokens_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 4.3084397315979
+    },
+    {
+      "step": 25,
+      "train_loss": 4.1135125160217285
+    },
+    {
+      "step": 50,
+      "train_loss": 3.832538604736328
+    },
+    {
+      "step": 75,
+      "train_loss": 3.607682943344116
+    },
+    {
+      "step": 100,
+      "train_loss": 3.3919875621795654
+    },
+    {
+      "step": 125,
+      "train_loss": 3.2618956565856934
+    },
+    {
+      "step": 150,
+      "train_loss": 3.203007221221924
+    },
+    {
+      "step": 175,
+      "train_loss": 3.0543389320373535
+    },
+    {
+      "step": 200,
+      "train_loss": 3.0044422149658203
+    },
+    {
+      "step": 225,
+      "train_loss": 2.978729724884033
+    },
+    {
+      "step": 250,
+      "train_loss": 2.8922300338745117
+    }
+  ],
+  "lr": 0.001,
+  "mean_step_time_sec": 0.03264643319963943,
+  "n_params": 78720,
+  "optimizer": "SGD+Momentum",
+  "optimizer_state_bytes": 314880,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 0,
+  "seq_len": 64,
+  "steps": 250,
+  "task": "char_lm"
+}

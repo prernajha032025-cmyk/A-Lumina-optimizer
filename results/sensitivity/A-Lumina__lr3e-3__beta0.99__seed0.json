@@ -1,0 +1,42 @@
+{
+  "beta": 0.99,
+  "final_loss": 2505.501220703125,
+  "final_test_accuracy": 0.5688,
+  "lr": 0.003,
+  "optimizer": "A-Lumina",
+  "profile": "cpu-laptop",
+  "seed": 0,
+  "synthetic": {
+    "benchmark": "sensitivity-synthetic",
+    "beta": 0.99,
+    "device": "cpu",
+    "elapsed_sec": 0.11716180000803433,
+    "final_loss": 2505.501220703125,
+    "finite": true,
+    "lr": 0.003,
+    "optimizer": "A-Lumina",
+    "optimizer_state_bytes": 80,
+    "problem": "rosenbrock",
+    "profile": "cpu-laptop",
+    "rss_delta_bytes": 0,
+    "seed": 0,
+    "steps": 120
+  },
+  "vision": {
+    "benchmark": "sensitivity-vision",
+    "beta": 0.99,
+    "device": "cpu",
+    "elapsed_sec": 5.0740453999897,
+    "eval_n": 10000,
+    "final_test_accuracy": 0.5688,
+    "final_test_loss": 1.3999156574249267,
+    "lr": 0.003,
+    "n_params": 105866,
+    "optimizer": "A-Lumina",
+    "optimizer_state_bytes": 423464,
+    "profile": "cpu-laptop",
+    "rss_delta_bytes": 0,
+    "seed": 0,
+    "steps": 24
+  }
+}

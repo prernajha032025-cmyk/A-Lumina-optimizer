@@ -1,0 +1,16 @@
+variant,seed,final_loss,profile
+A-Lumina,0,19.226057052612305,cpu-laptop
+A-Lumina,1,17.758922576904297,cpu-laptop
+A-Lumina,2,18.533662796020508,cpu-laptop
+w/o-rms-gate,0,8.486113548278809,cpu-laptop
+w/o-rms-gate,1,11.592262268066406,cpu-laptop
+w/o-rms-gate,2,9.710456848144531,cpu-laptop
+w/o-agreement-mask,0,19.52731704711914,cpu-laptop
+w/o-agreement-mask,1,19.833005905151367,cpu-laptop
+w/o-agreement-mask,2,19.474849700927734,cpu-laptop
+w/o-cautious-wd,0,17.909637451171875,cpu-laptop
+w/o-cautious-wd,1,17.821090698242188,cpu-laptop
+w/o-cautious-wd,2,18.78784942626953,cpu-laptop
+Lumina-1,0,12.064712524414062,cpu-laptop
+Lumina-1,1,12.089157104492188,cpu-laptop
+Lumina-1,2,12.095263481140137,cpu-laptop

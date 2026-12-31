@@ -1,0 +1,111 @@
+{
+  "batch_size": 64,
+  "benchmark": "ablation-vision",
+  "cpu_images_per_sec": 728.8501114477334,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 21.074291900004027,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8174,
+  "final_test_loss": 0.5063637511253357,
+  "finite": true,
+  "flags": {
+    "use_agreement_mask": false,
+    "use_cautious_wd": true,
+    "use_rms_gate": true
+  },
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.3229522705078125
+    },
+    {
+      "step": 20,
+      "train_loss": 0.9435980319976807
+    },
+    {
+      "step": 40,
+      "train_loss": 1.476226806640625
+    },
+    {
+      "step": 60,
+      "train_loss": 0.6136746406555176
+    },
+    {
+      "step": 80,
+      "train_loss": 0.8459281921386719
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.7398,
+      "test_loss": 0.7391511817932129
+    },
+    {
+      "step": 100,
+      "train_loss": 0.7564759254455566
+    },
+    {
+      "step": 120,
+      "train_loss": 0.41457563638687134
+    },
+    {
+      "step": 140,
+      "train_loss": 0.28145161271095276
+    },
+    {
+      "step": 160,
+      "train_loss": 0.48340195417404175
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.7678,
+      "test_loss": 0.5891011198043823
+    },
+    {
+      "step": 180,
+      "train_loss": 0.47697964310646057
+    },
+    {
+      "step": 200,
+      "train_loss": 0.5338253378868103
+    },
+    {
+      "step": 220,
+      "train_loss": 0.5449773669242859
+    },
+    {
+      "step": 240,
+      "train_loss": 0.6721758246421814
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8174,
+      "test_loss": 0.5063637511253357
+    }
+  ],
+  "lr": 0.003,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.01670154416594111,
+  "n_params": 105866,
+  "optimizer": "A-Lumina",
+  "optimizer_state_bytes": 423464,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 1,
+  "steps": 240,
+  "variant": "w/o-agreement-mask"
+}

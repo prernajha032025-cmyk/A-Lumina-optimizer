@@ -1,0 +1,16 @@
+variant,seed,final_test_accuracy,profile
+A-Lumina,0,0.8482,cpu-laptop
+A-Lumina,1,0.8486,cpu-laptop
+A-Lumina,2,0.8346,cpu-laptop
+w/o-rms-gate,0,0.5239,cpu-laptop
+w/o-rms-gate,1,0.4141,cpu-laptop
+w/o-rms-gate,2,0.4215,cpu-laptop
+w/o-agreement-mask,0,0.8286,cpu-laptop
+w/o-agreement-mask,1,0.8174,cpu-laptop
+w/o-agreement-mask,2,0.8422,cpu-laptop
+w/o-cautious-wd,0,0.8505,cpu-laptop
+w/o-cautious-wd,1,0.8423,cpu-laptop
+w/o-cautious-wd,2,0.8361,cpu-laptop
+Lumina-1,0,0.4577,cpu-laptop
+Lumina-1,1,0.3748,cpu-laptop
+Lumina-1,2,0.3138,cpu-laptop

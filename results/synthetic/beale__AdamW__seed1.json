@@ -1,0 +1,65 @@
+{
+  "benchmark": "synthetic",
+  "device": "cpu",
+  "dim": 2,
+  "elapsed_sec": 0.5660089000011794,
+  "final_loss": 5.5157098444169606e-08,
+  "finite": true,
+  "history": [
+    {
+      "loss": 0.0008415156044065952,
+      "step": 1
+    },
+    {
+      "loss": 7.211468982859515e-06,
+      "step": 40
+    },
+    {
+      "loss": 1.0318872227799147e-06,
+      "step": 80
+    },
+    {
+      "loss": 1.9114180815904547e-07,
+      "step": 120
+    },
+    {
+      "loss": 1.6185734352802683e-07,
+      "step": 160
+    },
+    {
+      "loss": 1.234100466263044e-07,
+      "step": 200
+    },
+    {
+      "loss": 1.0078133527713362e-07,
+      "step": 240
+    },
+    {
+      "loss": 8.429400111253926e-08,
+      "step": 280
+    },
+    {
+      "loss": 7.209480656911182e-08,
+      "step": 320
+    },
+    {
+      "loss": 6.279258712993396e-08,
+      "step": 360
+    },
+    {
+      "loss": 5.5157098444169606e-08,
+      "step": 400
+    }
+  ],
+  "lr": 0.003,
+  "mean_step_time_sec": 0.0013922609992005164,
+  "noise_std": 0.0,
+  "optimizer": "AdamW",
+  "optimizer_state_bytes": 16,
+  "problem": "beale",
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 1,
+  "sparsity": 0.0,
+  "steps": 400
+}

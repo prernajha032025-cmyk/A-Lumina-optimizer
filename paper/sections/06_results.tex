@@ -1,0 +1,107 @@
+\section{Results}
+\label{sec:results}
+
+All numbers in this section are taken from \texttt{results/stats\_summary.json} and the per-seed JSON logs. The profile is \HonestyLabel{} on \CpuModel{} with \RamGB{}~GB RAM, PyTorch \TorchVersion{}, and \ThreadCount{} pinned threads.
+
+\subsection{Integrity gate}
+The integrity model has parameter bytes \(B=\IntegrityParamBytes{}\). After one step, A-Lumina stored \IntegrityAluminaBytes{} state bytes and FP32 AdamW stored \IntegrityAdamWBytes{} state bytes. The ratio is
+\[
+\frac{\IntegrityAluminaBytes{}}{\IntegrityAdamWBytes{}} = \IntegrityRatio{}.
+\]
+Zero, spiked, ill-conditioned, and ordinary gradients produced no NaN or Inf values over \(12\) steps. Sparse gradients raised a runtime error. Two runs with seed \(123\) produced identical parameter checksums. Float16 parameters were written back as float16 while the momentum buffer remained float32. The full record is \texttt{results/integrity\_report.json}.
+
+\subsection{Synthetic objectives}
+Table~\ref{tab:synthetic} reports final objective values. On Rosenbrock, A-Lumina reached mean loss \AluminaRosen{} (\(n=\AluminaVisionN{}\), std \(0.7340\)), compared with \AdamWRosen{} for AdamW and \CAdamWRosen{} for C-AdamW. The paired \(t\)-test against AdamW gave \(p_t=\PRosenAdamWT{}\) and Holm-adjusted \(p=\PRosenAdamWHolm{}\); the Wilcoxon \(p\) was \(\PRosenAdamWW{}\). SGD with momentum reached mean loss \(12.1273\), lower than A-Lumina on this unnormalized objective. On Beale, A-Lumina mean loss was \(0.0017\), while AdamW reached \(1.2873\times 10^{-6}\). Figure~\ref{fig:synthetic} shows the seed-0 Rosenbrock traces.
+
+On the noisy quadratic, A-Lumina mean loss was \NoisyAlumina{} and AdamW mean loss was \NoisyAdamW{}. SGD with momentum reached \(0.0770\). On the sparse quadratic, A-Lumina mean loss was \SparseAlumina{} and AdamW mean loss was \SparseAdamW{}. SGD with momentum diverged, with mean final loss \(2.1444\times 10^{21}\). The sparse and noisy rows are the failure-case block: A-Lumina remains finite, but it does not dominate every baseline on every synthetic surface.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_synthetic_loss.pdf}
+\caption{CPU-verified Rosenbrock trajectories for seed \(0\).}
+\label{fig:synthetic}
+\end{figure}
+
+\input{tables/tab_synthetic}
+
+\subsection{Vision classification}
+Table~\ref{tab:vision} reports Fashion-MNIST test accuracy after \(240\) steps on a network with \(105866\) parameters. The three A-Lumina accuracies were \(0.8482\), \(0.8486\), and \(0.8346\). Their mean is
+\[
+\frac{0.8482+0.8486+0.8346}{3} = \AluminaVisionAcc{},
+\]
+with std \(\AluminaVisionStd{}\) and \(95\%\) CI \([0.8240,\,0.8636]\). AdamW mean accuracy was \AdamWVisionAcc{} (std \(\AdamWVisionStd{}\)). The paired comparison versus AdamW was \(1/0/2\) with \(p_t=\PVisionAdamWT{}\). C-AdamW mean accuracy was \CAdamWVisionAcc{}, and A-Lumina lost all three paired seeds against C-AdamW (\(p_t=\PVisionCAdamWT{}\)). Lion and C-Lion means were \LionVisionAcc{} and \CLionVisionAcc{}.
+
+On this model, A-Lumina stored \(423464\) optimizer-state bytes and AdamW stored \(846928\) bytes. The ratio is \(423464/846928 = 1/2\). Mean A-Lumina step time was \(0.02416\)~s, compared with \(0.01951\)~s for AdamW. Figure~\ref{fig:vision} shows seed-0 test accuracy. Figure~\ref{fig:pareto} places accuracy against state bytes. Figure~\ref{fig:steptime} reports mean step time.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_vision_acc.pdf}
+\caption{CPU-verified Fashion-MNIST test accuracy for seed \(0\).}
+\label{fig:vision}
+\end{figure}
+
+\input{tables/tab_vision}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_pareto_memory_accuracy.pdf}
+\caption{Vision accuracy versus optimizer-state bytes on the CPU-laptop profile.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_step_time.pdf}
+\caption{Mean vision step time on the CPU-laptop profile.}
+\label{fig:steptime}
+\end{figure}
+
+\subsection{Character-level language model}
+Table~\ref{tab:nlp} reports validation perplexity on the offline corpus. The three logged A-Lumina perplexities were \(12.197630\), \(12.068625\), and \(12.300890\). Their mean is
+\[
+\frac{12.197630+12.068625+12.300890}{3} = 12.189048,
+\]
+which rounds to the table mean \AluminaNLPPerp{}. AdamW mean perplexity was \AdamWNLPPerp{}. A-Lumina won all three paired seeds against AdamW, C-AdamW, Lion, and C-Lion, with \(p_t=\PNLPAdamWT{}\) versus AdamW and \(p_t=\PNLPCAdamWT{}\) versus C-AdamW. After Holm correction across the full comparison family, those neural-network \(p\)-values are not below \(0.05\). Figure~\ref{fig:nlp} shows seed-0 training loss. CPU tokens per second are recorded in the NLP logs; GPU tokens per second are null.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig_nlp_loss.pdf}
+\caption{CPU-verified character-level training loss for seed \(0\).}
+\label{fig:nlp}
+\end{figure}
+
+\input{tables/tab_nlp}
+
+\subsection{Fine-tuning case study}
+Table~\ref{tab:finetune} reports classifier-head fine-tuning after a shared AdamW pretrain. A-Lumina mean accuracy was \AluminaFinetuneAcc{} and AdamW mean accuracy was \AdamWFinetuneAcc{}. C-AdamW reached \(0.7559\). In this frozen-backbone setting the vision-selected learning rates that worked for full-network training did not give A-Lumina the highest head accuracy.
+
+\input{tables/tab_finetune}
+
+\subsection{Ablations}
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} isolate the three flags at the task-selected A-Lumina learning rate. Removing RMS scaling dropped vision accuracy from \AluminaVisionAcc{} to \AblNoRMSVision{}. Removing the agreement mask gave \AblNoMaskVision{}. Removing cautious weight decay gave \AblNoCWDVision{}. Lumina-1, which keeps only momentum and ordinary decay, reached \AblLuminaOneVision{}. On Rosenbrock, removing RMS scaling lowered the mean loss from \(18.5062\) to \(9.9296\), so the same scale that is required for the neural tasks is not uniformly helpful on the unnormalized synthetic surface.
+
+\input{tables/tab_ablation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig_ablation_bars.pdf}
+\caption{Vision accuracy of A-Lumina and its ablations.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Sensitivity}
+Table~\ref{tab:sensitivity} and Figure~\ref{fig:sens} report the equal-cardinality learning-rate and \(\beta\) grid. For A-Lumina the highest reduced-budget vision accuracy on the grid was \(0.6950\) at learning rate \(3\times 10^{-3}\) and \(\beta=0.90\). The same cell was the selected vision rate in the three-point search. Lion and C-Lion were evaluated on a shifted grid of identical cardinality.
+
+\input{tables/tab_sensitivity}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_sensitivity_heatmaps.pdf}
+\caption{Vision-accuracy heatmaps for A-Lumina, AdamW, C-AdamW, Lion, and C-Lion.}
+\label{fig:sens}
+\end{figure}
+
+\subsection{Paired tests and win/tie/loss counts}
+Table~\ref{tab:stats} lists every paired comparison. Aggregating seed-level outcomes, A-Lumina recorded \WinsVsAdamW{} wins and \LossesVsAdamW{} losses against AdamW, \WinsVsLion{} wins and \LossesVsLion{} losses against Lion, \WinsVsCAdamW{} wins and \LossesVsCAdamW{} losses against C-AdamW, and \WinsVsCLion{} wins and \LossesVsCLion{} losses against C-Lion. With \(n=3\), the two-sided Wilcoxon test cannot return a \(p\)-value below \(0.25\) when all three differences have the same sign. Holm correction is applied across the paired \(t\)-tests in Table~\ref{tab:stats}.
+
+\input{tables/tab_stats}

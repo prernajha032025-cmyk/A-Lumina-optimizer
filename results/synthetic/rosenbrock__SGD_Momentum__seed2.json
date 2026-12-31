@@ -1,0 +1,65 @@
+{
+  "benchmark": "synthetic",
+  "device": "cpu",
+  "dim": 20,
+  "elapsed_sec": 0.3976303999952506,
+  "final_loss": 11.97410774230957,
+  "finite": true,
+  "history": [
+    {
+      "loss": 4707.03466796875,
+      "step": 1
+    },
+    {
+      "loss": 36.93572998046875,
+      "step": 40
+    },
+    {
+      "loss": 18.138338088989258,
+      "step": 80
+    },
+    {
+      "loss": 16.8297176361084,
+      "step": 120
+    },
+    {
+      "loss": 16.1304988861084,
+      "step": 160
+    },
+    {
+      "loss": 15.43813419342041,
+      "step": 200
+    },
+    {
+      "loss": 14.74532699584961,
+      "step": 240
+    },
+    {
+      "loss": 14.052457809448242,
+      "step": 280
+    },
+    {
+      "loss": 13.359614372253418,
+      "step": 320
+    },
+    {
+      "loss": 12.666833877563477,
+      "step": 360
+    },
+    {
+      "loss": 11.97410774230957,
+      "step": 400
+    }
+  ],
+  "lr": 0.0003,
+  "mean_step_time_sec": 0.0009716510002908763,
+  "noise_std": 0.0,
+  "optimizer": "SGD+Momentum",
+  "optimizer_state_bytes": 80,
+  "problem": "rosenbrock",
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 0,
+  "seed": 2,
+  "sparsity": 0.0,
+  "steps": 400
+}

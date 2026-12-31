@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "benchmark": "vision",
+  "cpu_images_per_sec": 729.3042713119013,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 21.061168299987912,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8285,
+  "final_test_loss": 0.48772646799087527,
+  "finite": true,
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.3229522705078125
+    },
+    {
+      "step": 20,
+      "train_loss": 1.067807912826538
+    },
+    {
+      "step": 40,
+      "train_loss": 0.9573466181755066
+    },
+    {
+      "step": 60,
+      "train_loss": 0.48993444442749023
+    },
+    {
+      "step": 80,
+      "train_loss": 0.8708838820457458
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.7431,
+      "test_loss": 0.6779075128078461
+    },
+    {
+      "step": 100,
+      "train_loss": 0.607961118221283
+    },
+    {
+      "step": 120,
+      "train_loss": 0.38848015666007996
+    },
+    {
+      "step": 140,
+      "train_loss": 0.27487802505493164
+    },
+    {
+      "step": 160,
+      "train_loss": 0.44202712178230286
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.8134,
+      "test_loss": 0.4952822298526764
+    },
+    {
+      "step": 180,
+      "train_loss": 0.4316716492176056
+    },
+    {
+      "step": 200,
+      "train_loss": 0.4746674597263336
+    },
+    {
+      "step": 220,
+      "train_loss": 0.4924919307231903
+    },
+    {
+      "step": 240,
+      "train_loss": 0.6684910655021667
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8285,
+      "test_loss": 0.48772646799087527
+    }
+  ],
+  "lr": 0.003,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.01649806166557634,
+  "n_params": 105866,
+  "optimizer": "Adafactor",
+  "optimizer_state_bytes": 19984,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 77824,
+  "seed": 1,
+  "steps": 240
+}

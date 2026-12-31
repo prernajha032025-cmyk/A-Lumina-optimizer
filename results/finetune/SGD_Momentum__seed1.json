@@ -1,0 +1,17 @@
+{
+  "benchmark": "finetune",
+  "dataset": "fashion-mnist",
+  "device": "cpu",
+  "elapsed_sec": 5.288165900012245,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.7157,
+  "final_test_loss": 0.7885201842308044,
+  "finetune_batches": 40,
+  "frozen_backbone": true,
+  "optimizer": "SGD+Momentum",
+  "pretrain_accuracy": 0.7024,
+  "pretrain_loss": 0.8023071620941162,
+  "pretrain_steps": 40,
+  "profile": "cpu-laptop",
+  "seed": 1
+}

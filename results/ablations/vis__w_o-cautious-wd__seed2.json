@@ -1,0 +1,111 @@
+{
+  "batch_size": 64,
+  "benchmark": "ablation-vision",
+  "cpu_images_per_sec": 576.0957528752674,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 26.662234399991576,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8361,
+  "final_test_loss": 0.46996248822212217,
+  "finite": true,
+  "flags": {
+    "use_agreement_mask": true,
+    "use_cautious_wd": false,
+    "use_rms_gate": true
+  },
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.2978293895721436
+    },
+    {
+      "step": 20,
+      "train_loss": 0.7416051626205444
+    },
+    {
+      "step": 40,
+      "train_loss": 0.6517738699913025
+    },
+    {
+      "step": 60,
+      "train_loss": 0.4510425627231598
+    },
+    {
+      "step": 80,
+      "train_loss": 0.43969446420669556
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.7816,
+      "test_loss": 0.5921357956886292
+    },
+    {
+      "step": 100,
+      "train_loss": 0.529455840587616
+    },
+    {
+      "step": 120,
+      "train_loss": 0.5786510705947876
+    },
+    {
+      "step": 140,
+      "train_loss": 0.7249550223350525
+    },
+    {
+      "step": 160,
+      "train_loss": 0.3761487901210785
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.829,
+      "test_loss": 0.46222782216072084
+    },
+    {
+      "step": 180,
+      "train_loss": 0.40911588072776794
+    },
+    {
+      "step": 200,
+      "train_loss": 0.5161186456680298
+    },
+    {
+      "step": 220,
+      "train_loss": 0.5249364972114563
+    },
+    {
+      "step": 240,
+      "train_loss": 0.26732611656188965
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8361,
+      "test_loss": 0.46996248822212217
+    }
+  ],
+  "lr": 0.003,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.023266851249960988,
+  "n_params": 105866,
+  "optimizer": "A-Lumina",
+  "optimizer_state_bytes": 423464,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 3936256,
+  "seed": 2,
+  "steps": 240,
+  "variant": "w/o-cautious-wd"
+}

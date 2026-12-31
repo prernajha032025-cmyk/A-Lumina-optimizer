@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "benchmark": "vision",
+  "cpu_images_per_sec": 547.480979420086,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 28.055769200000213,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8346,
+  "final_test_loss": 0.4666155826091766,
+  "finite": true,
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.2978293895721436
+    },
+    {
+      "step": 20,
+      "train_loss": 0.7401783466339111
+    },
+    {
+      "step": 40,
+      "train_loss": 0.8105076551437378
+    },
+    {
+      "step": 60,
+      "train_loss": 0.4464614689350128
+    },
+    {
+      "step": 80,
+      "train_loss": 0.45926323533058167
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.7725,
+      "test_loss": 0.5946782042026519
+    },
+    {
+      "step": 100,
+      "train_loss": 0.5140681266784668
+    },
+    {
+      "step": 120,
+      "train_loss": 0.587293267250061
+    },
+    {
+      "step": 140,
+      "train_loss": 0.7137840986251831
+    },
+    {
+      "step": 160,
+      "train_loss": 0.3839496374130249
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.8241,
+      "test_loss": 0.47725207586288454
+    },
+    {
+      "step": 180,
+      "train_loss": 0.4243644177913666
+    },
+    {
+      "step": 200,
+      "train_loss": 0.5371375679969788
+    },
+    {
+      "step": 220,
+      "train_loss": 0.5039107799530029
+    },
+    {
+      "step": 240,
+      "train_loss": 0.2574060261249542
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8346,
+      "test_loss": 0.4666155826091766
+    }
+  ],
+  "lr": 0.003,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.023966996666179814,
+  "n_params": 105866,
+  "optimizer": "A-Lumina",
+  "optimizer_state_bytes": 423464,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": 4657152,
+  "seed": 2,
+  "steps": 240
+}

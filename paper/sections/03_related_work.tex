@@ -1,0 +1,10 @@
+\section{Related work}
+\label{sec:related}
+
+Stochastic gradient descent with classical momentum remains a strong baseline when the learning rate is well scaled \cite{polyak1964momentum,sutskever2013momentum}. Adam estimates first and second moments and is widely used for deep networks \cite{kingma2015adam}. AdamW decouples weight decay from the adaptive step and is the usual default for transformer training \cite{loshchilov2019adamw}. Both Adam and AdamW keep two parameter-shaped state tensors.
+
+Lion replaces the adaptive denominator with a sign update on an interpolated momentum and therefore stores a single buffer \cite{chen2023lion}. Adafactor stores factored second moments for matrices and is designed for sublinear optimizer memory \cite{shazeer2018adafactor}. A-Lumina is closer to Lion in state layout: it keeps one momentum tensor and never allocates a second-moment buffer.
+
+Cautious optimizers modify a base method by zeroing coordinates where the proposed update and the current gradient have opposite signs, then rescaling the surviving coordinates \cite{liang2026cautious}. The published instantiations include C-AdamW and C-Lion. Cautious weight decay applies decoupled decay only on coordinates where the update and the parameter agree in sign \cite{chen2025cwd}. A-Lumina reuses those two published mechanisms as optional components. The novelty claim is the controlled single-state composition, the ablation interface, and the matched comparison against both standard and cautious baselines.
+
+The empirical protocol follows ordinary optimizer benchmarking: a synthetic ill-conditioned suite that includes Rosenbrock's function \cite{rosenbrock1960}, a small convolutional classifier on Fashion-MNIST \cite{xiao2017fashion}, and a tiny Transformer language model \cite{vaswani2017attention}. Residual networks remain the GPU-profile vision architecture \cite{he2016resnet}. All implementations use PyTorch \cite{paszke2019pytorch}.

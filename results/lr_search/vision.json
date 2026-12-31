@@ -1,0 +1,167 @@
+{
+  "profile": "cpu-laptop",
+  "results": [
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "A-Lumina",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_test_accuracy": 0.591,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.6433,
+          "lr": 0.001
+        },
+        {
+          "final_test_accuracy": 0.7148,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "AdamW",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_test_accuracy": 0.5789,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.6634,
+          "lr": 0.001
+        },
+        {
+          "final_test_accuracy": 0.7156,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "C-AdamW",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_test_accuracy": 0.6119,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.7274,
+          "lr": 0.001
+        },
+        {
+          "final_test_accuracy": 0.7656,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "Lion",
+      "selected_lr": 0.001,
+      "trials": [
+        {
+          "final_test_accuracy": 0.5454,
+          "lr": 0.0001
+        },
+        {
+          "final_test_accuracy": 0.5935,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.6909,
+          "lr": 0.001
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "C-Lion",
+      "selected_lr": 0.001,
+      "trials": [
+        {
+          "final_test_accuracy": 0.5652,
+          "lr": 0.0001
+        },
+        {
+          "final_test_accuracy": 0.6185,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.6825,
+          "lr": 0.001
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0003,
+        0.001,
+        0.003
+      ],
+      "optimizer": "Adafactor",
+      "selected_lr": 0.003,
+      "trials": [
+        {
+          "final_test_accuracy": 0.6143,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.6711,
+          "lr": 0.001
+        },
+        {
+          "final_test_accuracy": 0.7204,
+          "lr": 0.003
+        }
+      ]
+    },
+    {
+      "grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "optimizer": "SGD+Momentum",
+      "selected_lr": 0.001,
+      "trials": [
+        {
+          "final_test_accuracy": 0.0989,
+          "lr": 0.0001
+        },
+        {
+          "final_test_accuracy": 0.1036,
+          "lr": 0.0003
+        },
+        {
+          "final_test_accuracy": 0.2477,
+          "lr": 0.001
+        }
+      ]
+    }
+  ],
+  "task": "vision"
+}

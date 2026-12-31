@@ -1,0 +1,105 @@
+{
+  "batch_size": 64,
+  "benchmark": "vision",
+  "cpu_images_per_sec": 608.4943939619558,
+  "dataset": "fashion-mnist",
+  "dataset_meta": {
+    "dataset": "fashion-mnist",
+    "fallback": false,
+    "in_ch": 1,
+    "n_test": 10000,
+    "n_train": 60000,
+    "num_classes": 10,
+    "source": "torchvision"
+  },
+  "device": "cpu",
+  "elapsed_sec": 25.242631900007837,
+  "epochs": 3,
+  "eval_n": 10000,
+  "final_test_accuracy": 0.8509,
+  "final_test_loss": 0.41822072644233704,
+  "finite": true,
+  "gpu_images_per_sec": null,
+  "history": [
+    {
+      "step": 1,
+      "train_loss": 2.3229522705078125
+    },
+    {
+      "step": 20,
+      "train_loss": 0.8241938948631287
+    },
+    {
+      "step": 40,
+      "train_loss": 0.8159860372543335
+    },
+    {
+      "step": 60,
+      "train_loss": 0.5054295063018799
+    },
+    {
+      "step": 80,
+      "train_loss": 0.6083292365074158
+    },
+    {
+      "epoch": 1,
+      "step": 80,
+      "test_accuracy": 0.7845,
+      "test_loss": 0.5759998121261597
+    },
+    {
+      "step": 100,
+      "train_loss": 0.6664092540740967
+    },
+    {
+      "step": 120,
+      "train_loss": 0.3633318245410919
+    },
+    {
+      "step": 140,
+      "train_loss": 0.24477070569992065
+    },
+    {
+      "step": 160,
+      "train_loss": 0.39142459630966187
+    },
+    {
+      "epoch": 2,
+      "step": 160,
+      "test_accuracy": 0.8058,
+      "test_loss": 0.4925233473777771
+    },
+    {
+      "step": 180,
+      "train_loss": 0.37511125206947327
+    },
+    {
+      "step": 200,
+      "train_loss": 0.44576388597488403
+    },
+    {
+      "step": 220,
+      "train_loss": 0.5155177712440491
+    },
+    {
+      "step": 240,
+      "train_loss": 0.5643326640129089
+    },
+    {
+      "epoch": 3,
+      "step": 240,
+      "test_accuracy": 0.8509,
+      "test_loss": 0.41822072644233704
+    }
+  ],
+  "lr": 0.003,
+  "max_batches": 80,
+  "mean_step_time_sec": 0.01918641416596074,
+  "n_params": 105866,
+  "optimizer": "AdamW",
+  "optimizer_state_bytes": 846928,
+  "profile": "cpu-laptop",
+  "rss_delta_bytes": -40960,
+  "seed": 1,
+  "steps": 240
+}
