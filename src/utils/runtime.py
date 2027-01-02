@@ -78,6 +78,24 @@ def load_json(path: str | Path) -> Any:
         return json.load(f)
 
 
+def resume_existing(path: str | Path, profile: str, enabled: bool) -> dict[str, Any] | None:
+    """Return a finished record only when resume is on and its profile matches."""
+    if not enabled:
+        return None
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        rec = load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(rec, dict):
+        return None
+    if rec.get("profile") != profile:
+        return None
+    return rec
+
+
 def parse_seeds(text: str) -> list[int]:
     return [int(x.strip()) for x in str(text).split(",") if x.strip()]
 

@@ -41,6 +41,7 @@ def main() -> None:
     parser.add_argument("--cpu-full", action="store_true")
     parser.add_argument("--gpu-full", action="store_true")
     parser.add_argument("--seeds", default=None)
+    parser.add_argument("--resume", action="store_true", help="Skip finished records whose profile matches this run.")
     args = parser.parse_args()
 
     if not REQUIREMENTS.exists() or not RUN_ALL.exists():
@@ -64,6 +65,8 @@ def main() -> None:
     cmd = [find_bash(), str(RUN_ALL), mode_flags[0]]
     if args.seeds:
         cmd.append(f"--seeds={args.seeds}")
+    if args.resume:
+        cmd.append("--resume")
     print("Running:", " ".join(cmd))
     raise SystemExit(subprocess.call(cmd, cwd=str(ROOT)))
 

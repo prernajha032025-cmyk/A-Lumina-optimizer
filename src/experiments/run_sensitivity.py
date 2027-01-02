@@ -11,7 +11,15 @@ import torch
 from src.benchmarks.run_synthetic import run_one as run_synthetic_one
 from src.benchmarks.run_vision import train_one as train_vision_one
 from src.optimizers.baselines import LR_GRIDS, build_optimizer
-from src.utils.runtime import configure_runtime, parse_seeds, repo_root, safe_name, save_json, set_seed
+from src.utils.runtime import (
+    configure_runtime,
+    parse_seeds,
+    repo_root,
+    resume_existing,
+    safe_name,
+    save_json,
+    set_seed,
+)
 
 
 SENS_OPTS = ("A-Lumina", "AdamW", "C-AdamW", "Lion", "C-Lion")
@@ -91,6 +99,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", default="cpu-laptop", choices=["smoke", "cpu-laptop", "gpu-full"])
     parser.add_argument("--seeds", default="0")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out-dir", default=str(repo_root() / "results" / "sensitivity"))
     args = parser.parse_args()
 
@@ -110,6 +119,15 @@ def main() -> None:
         for lr in lrs:
             for beta in betas:
                 for seed in seeds:
+                    fname = f"{safe_name(name)}__lr{_fmt_lr(lr)}__beta{beta:.2f}__seed{seed}.json"
+                    rec = resume_existing(out_dir / fname, args.profile, args.resume)
+                    if rec is not None:
+                        rows.append(rec)
+                        print(
+                            f"[sens] skip {name:10s} lr={lr:.1e} beta={beta:.2f} seed={seed} "
+                            f"loss={rec['final_loss']} acc={rec['final_test_accuracy']:.4f}"
+                        )
+                        continue
                     syn = run_synthetic_one(
                         "rosenbrock",
                         name,
@@ -133,7 +151,6 @@ def main() -> None:
                         "synthetic": syn,
                         "vision": vis,
                     }
-                    fname = f"{safe_name(name)}__lr{_fmt_lr(lr)}__beta{beta:.2f}__seed{seed}.json"
                     save_json(out_dir / fname, rec)
                     rows.append(rec)
                     print(

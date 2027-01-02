@@ -4,7 +4,8 @@ param(
     [switch]$Smoke,
     [switch]$CpuFull,
     [switch]$GpuFull,
-    [string]$Seeds
+    [string]$Seeds,
+    [switch]$Resume
 )
 
 $Root = Split-Path -Parent $PSScriptRoot
@@ -16,6 +17,7 @@ if ($Smoke) { $argsList += "--smoke" }
 if ($CpuFull) { $argsList += "--cpu-full" }
 if ($GpuFull) { $argsList += "--gpu-full" }
 if ($Seeds) { $argsList += @("--seeds", $Seeds) }
+if ($Resume) { $argsList += "--resume" }
 
 python @argsList
 exit $LASTEXITCODE

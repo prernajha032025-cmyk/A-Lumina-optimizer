@@ -21,6 +21,7 @@ from src.utils.runtime import (
     configure_runtime,
     parse_seeds,
     repo_root,
+    resume_existing,
     rss_bytes,
     save_json,
     safe_name,
@@ -132,6 +133,7 @@ def main() -> None:
     parser.add_argument("--profile", default="cpu-laptop", choices=list(PROFILES))
     parser.add_argument("--seeds", default="0,1,2")
     parser.add_argument("--search-lr", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out-dir", default=str(repo_root() / "results" / "synthetic"))
     args = parser.parse_args()
 
@@ -167,6 +169,15 @@ def main() -> None:
     for problem in cfg["problems"]:
         for name in OPTIMIZER_NAMES:
             for seed in seeds:
+                fname = f"{problem}__{safe_name(name)}__seed{seed}.json"
+                rec = resume_existing(out_dir / fname, args.profile, args.resume)
+                if rec is not None:
+                    rows.append(rec)
+                    print(
+                        f"[synthetic] skip {problem:18s} {name:14s} seed={seed} "
+                        f"loss={rec['final_loss']}"
+                    )
+                    continue
                 rec = run_one(
                     problem,
                     name,
@@ -176,7 +187,6 @@ def main() -> None:
                     device,
                     args.profile,
                 )
-                fname = f"{problem}__{safe_name(name)}__seed{seed}.json"
                 save_json(out_dir / fname, rec)
                 rows.append(rec)
                 print(

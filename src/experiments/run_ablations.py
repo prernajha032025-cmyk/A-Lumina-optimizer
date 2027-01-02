@@ -13,7 +13,15 @@ from src.benchmarks.run_synthetic import run_one as run_synthetic_one
 from src.benchmarks.run_vision import PROFILES as VIS_PROFILES
 from src.benchmarks.run_vision import train_one as train_vision_one
 from src.optimizers.baselines import DEFAULT_LR
-from src.utils.runtime import configure_runtime, load_json, parse_seeds, repo_root, safe_name, save_json
+from src.utils.runtime import (
+    configure_runtime,
+    load_json,
+    parse_seeds,
+    repo_root,
+    resume_existing,
+    safe_name,
+    save_json,
+)
 
 
 VARIANTS = {
@@ -29,6 +37,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", default="cpu-laptop", choices=["smoke", "cpu-laptop", "gpu-full"])
     parser.add_argument("--seeds", default="0,1,2")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out-dir", default=str(repo_root() / "results" / "ablations"))
     args = parser.parse_args()
 
@@ -55,15 +64,25 @@ def main() -> None:
             # Reuse synthetic runner by temporarily mapping variant onto A-Lumina flags
             # through a direct ALumina construction path in run_synthetic is not available,
             # so we call a thin wrapper here.
-            rec = _run_synthetic_variant(variant, flags, seed, syn_steps, syn_lr, device, args.profile)
-            save_json(out_dir / f"syn__rosenbrock__{safe_name(variant)}__seed{seed}.json", rec)
+            syn_path = out_dir / f"syn__rosenbrock__{safe_name(variant)}__seed{seed}.json"
+            rec = resume_existing(syn_path, args.profile, args.resume)
+            if rec is None:
+                rec = _run_synthetic_variant(variant, flags, seed, syn_steps, syn_lr, device, args.profile)
+                save_json(syn_path, rec)
+                print(f"[ablation-syn] {variant:20s} seed={seed} loss={rec['final_loss']:.6g}")
+            else:
+                print(f"[ablation-syn] skip {variant:20s} seed={seed} loss={rec['final_loss']}")
             syn_rows.append(rec)
-            print(f"[ablation-syn] {variant:20s} seed={seed} loss={rec['final_loss']:.6g}")
 
-            vrec = _run_vision_variant(variant, flags, seed, vis_profile, vis_lr, device)
-            save_json(out_dir / f"vis__{safe_name(variant)}__seed{seed}.json", vrec)
+            vis_path = out_dir / f"vis__{safe_name(variant)}__seed{seed}.json"
+            vrec = resume_existing(vis_path, args.profile, args.resume)
+            if vrec is None:
+                vrec = _run_vision_variant(variant, flags, seed, vis_profile, vis_lr, device)
+                save_json(vis_path, vrec)
+                print(f"[ablation-vis] {variant:20s} seed={seed} acc={vrec['final_test_accuracy']:.4f}")
+            else:
+                print(f"[ablation-vis] skip {variant:20s} seed={seed} acc={vrec['final_test_accuracy']:.4f}")
             vis_rows.append(vrec)
-            print(f"[ablation-vis] {variant:20s} seed={seed} acc={vrec['final_test_accuracy']:.4f}")
 
     save_json(out_dir / "synthetic_summary.json", syn_rows)
     save_json(out_dir / "vision_summary.json", vis_rows)

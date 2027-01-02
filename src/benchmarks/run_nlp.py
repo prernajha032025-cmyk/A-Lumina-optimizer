@@ -19,6 +19,7 @@ from src.utils.runtime import (
     load_json,
     parse_seeds,
     repo_root,
+    resume_existing,
     rss_bytes,
     safe_name,
     save_json,
@@ -157,6 +158,7 @@ def main() -> None:
     parser.add_argument("--profile", default="cpu-laptop", choices=list(PROFILES))
     parser.add_argument("--seeds", default="0,1,2")
     parser.add_argument("--search-lr", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out-dir", default=str(repo_root() / "results" / "nlp"))
     args = parser.parse_args()
 
@@ -181,8 +183,16 @@ def main() -> None:
     rows = []
     for name in OPTIMIZER_NAMES:
         for seed in seeds:
+            out_path = out_dir / f"{safe_name(name)}__seed{seed}.json"
+            rec = resume_existing(out_path, args.profile, args.resume)
+            if rec is not None:
+                rows.append(rec)
+                print(
+                    f"[nlp] skip {name:14s} seed={seed} ppl={rec['final_val_perplexity']:.3f}"
+                )
+                continue
             rec = train_one(name, seed, args.profile, float(selected[name]), device)
-            save_json(out_dir / f"{safe_name(name)}__seed{seed}.json", rec)
+            save_json(out_path, rec)
             rows.append(rec)
             print(
                 f"[nlp] {name:14s} seed={seed} ppl={rec['final_val_perplexity']:.3f} "

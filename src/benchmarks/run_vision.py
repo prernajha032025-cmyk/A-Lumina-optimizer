@@ -18,6 +18,7 @@ from src.utils.runtime import (
     load_json,
     parse_seeds,
     repo_root,
+    resume_existing,
     rss_bytes,
     safe_name,
     save_json,
@@ -158,7 +159,7 @@ def search_lr(profile, device):
     return payload, selected
 
 
-def run_case_study(profile, device, seeds):
+def run_case_study(profile, device, seeds, resume=False):
     """Fine-tune a briefly pretrained CNN classifier head, then the full net."""
     cfg = PROFILES[profile]
     out_dir = repo_root() / "results" / "finetune"
@@ -167,6 +168,20 @@ def run_case_study(profile, device, seeds):
     pretrain_steps = 20 if profile == "smoke" else (40 if profile == "cpu-laptop" else 200)
     finetune_batches = 8 if profile == "smoke" else (40 if profile == "cpu-laptop" else 120)
     for seed in seeds:
+        kept = {}
+        missing = False
+        for name in OPTIMIZER_NAMES:
+            rec = resume_existing(out_dir / f"{safe_name(name)}__seed{seed}.json", profile, resume)
+            if rec is None:
+                missing = True
+            else:
+                kept[name] = rec
+        if resume and not missing:
+            for name in OPTIMIZER_NAMES:
+                rec = kept[name]
+                rows.append(rec)
+                print(f"[finetune] skip {name:14s} seed={seed} acc={rec['final_test_accuracy']:.4f}")
+            continue
         set_seed(seed)
         train_loader, test_loader, meta = load_vision(profile, cfg["batch_size"], seed)
         model = SmallCNN(in_ch=meta["in_ch"], num_classes=meta["num_classes"]).to(device)
@@ -188,6 +203,11 @@ def run_case_study(profile, device, seeds):
         pretrained = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         base_loss, base_acc, _ = evaluate(model, test_loader, device, cfg["eval_batches"])
         for name in OPTIMIZER_NAMES:
+            if name in kept:
+                rec = kept[name]
+                rows.append(rec)
+                print(f"[finetune] skip {name:14s} seed={seed} acc={rec['final_test_accuracy']:.4f}")
+                continue
             model.load_state_dict(pretrained)
             model.to(device)
             # Freeze convolutional backbone; fine-tune the classifier (practical transfer setting).
@@ -244,6 +264,7 @@ def main() -> None:
     parser.add_argument("--seeds", default="0,1,2")
     parser.add_argument("--search-lr", action="store_true")
     parser.add_argument("--case-study", action="store_true")
+    parser.add_argument("--resume", action="store_true")
     parser.add_argument("--out-dir", default=str(repo_root() / "results" / "vision"))
     args = parser.parse_args()
 
@@ -266,14 +287,22 @@ def main() -> None:
         selected.update(load_json(sel_path))
 
     if args.case_study:
-        run_case_study(args.profile, device, seeds)
+        run_case_study(args.profile, device, seeds, resume=args.resume)
         return
 
     rows = []
     for name in OPTIMIZER_NAMES:
         for seed in seeds:
+            out_path = out_dir / f"{safe_name(name)}__seed{seed}.json"
+            rec = resume_existing(out_path, args.profile, args.resume)
+            if rec is not None:
+                rows.append(rec)
+                print(
+                    f"[vision] skip {name:14s} seed={seed} acc={rec['final_test_accuracy']:.4f}"
+                )
+                continue
             rec = train_one(name, seed, args.profile, float(selected[name]), device)
-            save_json(out_dir / f"{safe_name(name)}__seed{seed}.json", rec)
+            save_json(out_path, rec)
             rows.append(rec)
             print(
                 f"[vision] {name:14s} seed={seed} acc={rec['final_test_accuracy']:.4f} "

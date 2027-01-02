@@ -76,6 +76,19 @@ python scripts/merge_gpu_results.py
 The merge writes `results/merged_summary.json`. CPU records remain in
 `results/stats_summary.json`.
 
+If a GPU runtime stops after some stages have written JSON files, keep that
+`results/` folder and resume from the repository root:
+
+```bash
+cd /path/to/A-Lumina-optimizer
+bash scripts/run_all.sh --gpu-full --resume
+```
+
+`--resume` skips a learning-rate search only when `results/lr_search/*.json`
+records the same profile. It skips a benchmark record only when that JSON file
+records the same profile, so CPU files left in the clone are recomputed. A new
+Colab runtime wipes `/content` unless the partial `results/` folder was saved.
+
 ## Layout
 
 - `src/optimizers/` optimizer implementations
